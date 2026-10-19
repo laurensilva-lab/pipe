@@ -20,112 +20,196 @@ font:600 .95rem var(--font);text-decoration:none;border:2px solid var(--green);c
 .btn.light{background:var(--cream);color:var(--green);border-color:var(--cream)}
 .btn.ghost-light{background:transparent;color:var(--cream);border-color:var(--cream)}
 
-/* ===== Header ===== */
-.header{position:sticky;top:0;z-index:50;background:rgba(240,234,214,.9);backdrop-filter:blur(10px);border-bottom:1px solid rgba(13,40,32,.08)}
-.header .container{display:flex;align-items:center;justify-content:space-between;height:68px}
-.logo img{height:40px;width:auto}
-.nav{display:flex;gap:28px;align-items:center}
-.nav a:not(.btn){text-decoration:none;font-weight:500;font-size:.95rem}
-.nav a:not(.btn):hover{color:var(--accent)}
-.nav .btn{padding:9px 20px}
-.menu-btn{display:none;background:none;border:0;font-size:1.6rem;color:var(--green);cursor:pointer}
-@media(max-width:760px){
-  .menu-btn{display:block}
-  .nav{position:absolute;top:68px;left:0;right:0;background:var(--cream);flex-direction:column;padding:20px;gap:16px;display:none;border-bottom:1px solid rgba(13,40,32,.1)}
-  .header.open .nav{display:flex}
+/* ===== Header (Elementos Flotantes Independientes) ===== */
+
+/* 1. Contenedor Invisible donde flotan los elementos */
+.header {
+  position: fixed; /* Fixed para que acompañe el scroll */
+  top: 16px;      /* Espacio desde arriba */
+  left: 0;
+  right: 0;
+  z-index: 100;    /* Siempre por encima del contenido */
+  
+  /* Quitamos todo fondo, borde y sombra de la barra general */
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: none !important;
+  box-shadow: none !important;
 }
 
-/* ===== Hacer el Hero Banner de lado a lado y sin bordes superiores ===== */
-.hero-slider {
-  width: 100% !important;
-  max-width: 100% !important;
-  margin: 0 !important;             /* Elimina el espacio o borde que tenía alrededor */
-  border-radius: 0 !important;      /* Quita las esquinas redondeadas para que sea un bloque completo arriba */
-  /* Si prefieres que mantenga un toque redondeado solo abajo, usa: border-radius: 0 0 24px 24px; */
+/* 2. Container interno: invisble y alineado */
+.header .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: auto; /* Altura flexible */
+  width: min(94%, 1200px); /* Ancho flexible y máximo */
+  margin-inline: auto; /* Centrado horizontal */
+  padding: 0;          /* Limpiamos paddings internos */
 }
 
-/* Si tienes una regla para pantallas grandes (desktop), asegúrate de que tampoco limite el ancho */
-@media(min-width: 1480px){
-  .hero-slider {
-    max-width: 100% !important;
-    margin-inline: 0 !important;
-  }
-}
-/* ===== Flechas Laterales del Hero Banner ===== */
-.hero-slider {
-  position: relative;
+/* 3. El Logo: Rectangular con esquinas redondeadas y visible entero */
+.header .logo img {
+  height: 44px;          /* Altura fija y elegante */
+  width: auto;           /* Ancho automático para mantener su proporción real */
+  max-width: 150px;      /* Límite máximo para que no sea demasiado ancho */
+  object-fit: contain;   /* Asegura que la imagen completa nunca se corte */
+  border-radius: 14px;   /* Esquinas redondeadas estilo tarjeta flotante */
+  
+  /* Fondo y sombra para que resalte elegante */
+  background: var(--cream, #f4efe6); 
+  padding: 6px 12px;     /* Margen interno para que el logo respire */
+  border: 1px solid rgba(255, 255, 255, 0.2); 
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15); 
+  
+  transition: transform 0.2s ease;
 }
 
-.hero-arrow {
-  position: absolute;
-  z-index: 10;
-  top: 50%;
-  transform: translateY(-50%);
-  display: grid;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  padding: 0 0 3px 0;
+/* Efecto hover en el logo */
+.header .logo:hover img {
+  transform: scale(1.03);
+}
+
+/* 4. Contenedor de los enlaces del menú (Nav) */
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 10px; /* Espacio entre botones */
+  background: transparent;
+}
+
+/* 5. Estilo para los botones/enlaces individuales traslúcidos */
+/* (Imitando la referencia que enviaste) */
+.nav a:not(.btn) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 18px;
+  border-radius: 999px; /* Forma de pastilla/cápsula individual */
+  
+  /* Look Glassmorphism sutil por defecto */
+  color: var(--cream, #fff); /* Texto claro */
+  background: rgba(13, 40, 32, 0.2); /* Fondo sutil oscuro traslúcido */
+  backdrop-filter: blur(8px);       /* Efecto desenfoque individual */
+  -webkit-backdrop-filter: blur(8px); /* Soporte para Safari */
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  
+  /* Texto minimalista */
+  font-family: var(--font, sans-serif);
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+  
+  /* Sombra sutil para efecto de flote */
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+  transition: all 0.2s ease;
+}
+
+/* Efecto hover para los enlaces traslúcidos */
+.nav a:not(.btn):hover {
+  background: rgba(13, 40, 32, 0.35); /* Un poco más oscuro al hover */
+  transform: translateY(-1px); /* Se eleva un poquito */
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.2); /* Sombra más fuerte */
+}
+
+/* 6. Botón Sólido Destacado (Cotizar) */
+/* (Imitando el botón "Home" sólido de la referencia) */
+.nav .btn {
+  padding: 8px 20px;
+  border-radius: 999px;
+  background: var(--sand, #e07a5f) !important; /* Color destacado (ej. tu accent color) */
+  color: #ffffff !important;   /* Texto blanco */
   border: none;
-  border-radius: 50%;
-  background: rgba(240, 234, 214, 0.9);
+  font-weight: 600;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+  transition: all 0.2s ease;
+}
+
+/* Ajuste hover para el botón sólido */
+.nav .btn:hover {
+  background: rgba(224, 122, 95, 0.8) !important;
+  transform: translateY(-1px);
+}
+
+/* Menu de móviles (si usas menú hamburguesa) */
+.menu-btn {
+  display: none;
+  background: none;
+  border: 0;
+  font-size: 1.6rem;
+  color: var(--cream, #fff);
+  cursor: pointer;
+  background: rgba(13, 40, 32, 0.2);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  color: var(--green, #0d2820);
-  font-size: 2.2rem;
-  line-height: 1;
-  cursor: pointer;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
-  opacity: 0;
-  transition: opacity 0.25s ease, background 0.2s ease, transform 0.2s ease;
+  padding: 8px;
+  border-radius: 50%;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
 }
 
-.hero-arrow.prev { left: 24px; }
-.hero-arrow.next { right: 24px; }
-
-.hero-arrow:hover {
-  background: var(--cream, #fff);
-  transform: translateY(-50%) scale(1.08);
-}
-
-/* Las flechas aparecen al pasar el mouse por el banner */
-.hero-slider:hover .hero-arrow {
-  opacity: 1;
-}
-
-/* Adaptación para celulares (siempre visibles y un poquito más chicas) */
+/* ===== AJUSTES RESPONSIVOS (Móviles) ===== */
 @media (max-width: 768px) {
-  .hero-arrow {
-    width: 38px;
-    height: 38px;
-    font-size: 1.7rem;
-    opacity: 0.85;
+  .header {
+    width: min(92%, 500px);
+    top: 12px;
   }
-  .hero-arrow.prev { left: 12px; }
-  .hero-arrow.next { right: 12px; }
+  
+  .header .container {
+    padding: 0;
+  }
+
+  .header .logo img {
+    height: 40px;
+    width: 40px;
+  }
+
+  .menu-btn {
+    display: block;
+  }
+  
+  /* Ocultamos menú si es grande en móviles */
+  .nav {
+    display: none;
+  }
 }
-/* ===== Hero (Carrusel Principal Minimalista y Elegante) ===== */
+
+/* =====================================================================
+   HERO BANNER · versión única y limpia
+   Reemplaza TODO el CSS del hero anterior (estaba duplicado y los
+   bloques se pisaban entre sí).
+   ===================================================================== */
+
+/* Proporción de TUS fotos. Si tus imágenes son 4:3 pon 4 / 3,
+   si son 3:2 pon 3 / 2, etc. Así se ve la foto entera sin recortes. */
+:root {
+  --hero-ratio: 16 / 9;
+  --hero-card-top: 92px; /* distancia de la tarjeta al borde: deja libres los botones del menú */
+}
+
 .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
 
+/* ---------- Contenedor principal (de lado a lado) ---------- */
 .hero-slider {
   position: relative;
   isolation: isolate;
   display: flex;
   align-items: flex-end;
-  margin: 12px;
-  min-height: clamp(560px, calc(100svh - 104px), 780px);
-  border-radius: 26px;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  border-radius: 0;
   overflow: hidden;
-  background: var(--sand, #f4efe6); /* Fondo neutro cálido en lugar de verde */
+  background: var(--green, #0d2820);
   color: var(--cream, #fff);
-  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.08);
+
+  /* La altura sale de la proporción de la foto, no de la pantalla */
+  aspect-ratio: var(--hero-ratio);
+  min-height: 520px;   /* piso para que el texto siempre quepa */
+  height: auto;
 }
 
-@media (min-width: 1480px) {
-  .hero-slider { max-width: 1456px; margin-inline: auto; }
-}
-
-/* Escenario del carrusel: ocupa el 100% real sin recortes ni máscaras */
+/* ---------- Escenario / diapositivas ---------- */
 .hs-stage {
   position: absolute;
   inset: 0;
@@ -145,21 +229,16 @@ font:600 .95rem var(--font);text-decoration:none;border:2px solid var(--green);c
 
 .hslide.is-active { opacity: 1; }
 
+/* Sin zoom (scale) ni object-position forzado: eso era lo que recortaba la foto */
 .hslide img {
+  display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover; /* Imagen completa y proporcionada */
-  transform: scale(1.04);
-  transition: transform 8s ease-out;
+  object-fit: cover;
+  object-position: center;
 }
 
-.hslide.is-active img { transform: scale(1); }
-
-.hslide[data-i="0"] img { object-position: center 40%; }
-.hslide[data-i="1"] img { object-position: center 55%; }
-.hslide[data-i="2"] img { object-position: center 50%; }
-
-/* Degradado ultra suave solo en la zona del texto para garantizar lectura */
+/* ---------- Degradado para leer el texto ---------- */
 .hs-shade {
   position: absolute;
   inset: 0;
@@ -173,7 +252,7 @@ font:600 .95rem var(--font);text-decoration:none;border:2px solid var(--green);c
   );
 }
 
-/* Contenido de texto superpuesto */
+/* ---------- Texto superpuesto ---------- */
 .hs-content {
   position: relative;
   z-index: 2;
@@ -184,10 +263,15 @@ font:600 .95rem var(--font);text-decoration:none;border:2px solid var(--green);c
   pointer-events: none;
 }
 
-.hs-content a, .hs-content button { pointer-events: auto; }
+.hs-content a,
+.hs-content button { pointer-events: auto; }
+
 .hs-copy { max-width: 560px; }
 
-.hero-slider .eyebrow { color: var(--sand, #f4efe6); }
+.hero-slider .eyebrow {
+  color: var(--sand, #f4efe6);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.55);
+}
 
 .hero-slider h1 {
   font-weight: 800;
@@ -220,7 +304,7 @@ font:600 .95rem var(--font);text-decoration:none;border:2px solid var(--green);c
   border-color: rgba(255, 255, 255, 0.5);
 }
 
-/* ===== Minutero / Indicadores de navegación minimalistas ===== */
+/* ---------- Minutero / indicadores ---------- */
 .hs-controls {
   display: flex;
   align-items: center;
@@ -266,12 +350,12 @@ font:600 .95rem var(--font);text-decoration:none;border:2px solid var(--green);c
   margin-top: -1.5px;
   width: 0;
   border-radius: 999px;
-  background: var(--cream, #ffffff);
+  background: var(--cream, #fff);
 }
 
 .hbar.done i { width: 100%; }
 
-.hbar.active { flex: 0 0 48px; } /* Se alarga suavemente la barra activa */
+.hbar.active { flex: 0 0 48px; }
 
 .hbar.active::before {
   height: 4px;
@@ -307,11 +391,11 @@ font:600 .95rem var(--font);text-decoration:none;border:2px solid var(--green);c
 .hpause:hover { background: rgba(255, 255, 255, 0.25); }
 .hpause[hidden] { display: none; }
 
-/* Tarjeta Flotante (Destacada) */
+/* ---------- Tarjeta "Ver fotos del evento" (bajada para no tapar el menú) ---------- */
 .hs-card {
   position: absolute;
   z-index: 3;
-  top: 18px;
+  top: var(--hero-card-top);
   right: 18px;
   display: flex;
   align-items: center;
@@ -332,6 +416,7 @@ font:600 .95rem var(--font);text-decoration:none;border:2px solid var(--green);c
 .hs-card span { display: grid; line-height: 1.25; }
 .hs-card strong { font-size: .88rem; }
 .hs-card small { font-size: .72rem; opacity: .75; }
+
 .hs-card b {
   display: grid;
   place-items: center;
@@ -343,20 +428,43 @@ font:600 .95rem var(--font);text-decoration:none;border:2px solid var(--green);c
   color: #fff;
 }
 
-/* ===== Ajustes Responsivos ===== */
-@media (max-width: 600px) {
-  .hero-slider .lead { display: none; }
-  .hero-slider h1 { margin-bottom: 18px; }
-  .hero-slider .hero-actions { flex-wrap: nowrap; gap: 10px; }
-  .hero-slider .btn { padding: 11px 16px; font-size: .9rem; white-space: nowrap; }
-  .hs-controls { margin-top: 20px; }
+/* ---------- Flechas laterales ---------- */
+.hero-arrow {
+  position: absolute;
+  z-index: 10;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0 0 3px 0;
+  border: none;
+  border-radius: 50%;
+  background: rgba(240, 234, 214, 0.9);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--green, #0d2820);
+  font-size: 2.2rem;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  opacity: 0;
+  transition: opacity 0.25s ease, background 0.2s ease, transform 0.2s ease;
 }
 
-@media (max-width: 380px) { .hero-slider .btn { padding: 10px 13px; font-size: .85rem; } }
+.hero-arrow.prev { left: 24px; }
+.hero-arrow.next { right: 24px; }
 
+.hero-arrow:hover {
+  background: var(--cream, #fff);
+  transform: translateY(-50%) scale(1.08);
+}
+
+.hero-slider:hover .hero-arrow { opacity: 1; }
+
+/* ---------- Escritorio ---------- */
 @media (min-width: 861px) {
-  .hero-slider { align-items: center; }
-  /* Se eliminó la máscara -webkit-mask-image y el left: 26% para mostrar la foto completa */
   .hs-shade {
     background: linear-gradient(
       90deg,
@@ -366,88 +474,129 @@ font:600 .95rem var(--font);text-decoration:none;border:2px solid var(--green);c
     );
   }
   .hs-content { padding: 56px 64px; }
-  .hs-card { top: 22px; right: 22px; gap: 14px; padding: 10px 14px 10px 10px; border-radius: 20px; }
+  .hs-card { right: 22px; gap: 14px; padding: 10px 14px 10px 10px; border-radius: 20px; }
   .hs-card img { width: 56px; height: 70px; }
   .hs-card strong { font-size: .95rem; }
   .hs-card small { font-size: .78rem; }
 }
 
+/* ---------- Celulares ---------- */
+@media (max-width: 860px) {
+  :root { --hero-card-top: 84px; }
+
+  /* En vertical una foto horizontal no cabe entera con "cover";
+     usamos una altura cómoda y la foto se centra. */
+  .hero-slider {
+    aspect-ratio: auto;
+    min-height: 78svh;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-arrow { width: 38px; height: 38px; font-size: 1.7rem; opacity: 0.85; }
+  .hero-arrow.prev { left: 12px; }
+  .hero-arrow.next { right: 12px; }
+}
+
+@media (max-width: 600px) {
+  .hero-slider .lead { display: none; }
+  .hero-slider h1 { margin-bottom: 18px; }
+  .hero-slider .hero-actions { flex-wrap: nowrap; gap: 10px; }
+  .hero-slider .btn { padding: 11px 16px; font-size: .9rem; white-space: nowrap; }
+  .hs-controls { margin-top: 20px; }
+  .hs-card { right: 12px; }
+}
+
+@media (max-width: 380px) {
+  .hero-slider .btn { padding: 10px 13px; font-size: .85rem; }
+}
+
 /* ===== Servicios: Rediseño Minimalista & Elegante ===== */
+/* ===== Servicios: Estilo Editorial / Boutique Minimalista ===== */
 .cats {
-  background: var(--sand, #f4efe6); /* Fondo general cálido y suave */
+  background: var(--sand, #f4efe6); /* Fondo neutro uniforme */
   color: var(--green, #0d2820);
-  padding: 80px 0;
+  padding: 90px 0;
+  text-align: center; /* Centramos encabezados y contenido como en la referencia */
 }
 
 .cat-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 24px;
-  margin-top: 40px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 36px 28px;
+  margin-top: 48px;
+  justify-content: center;
 }
 
+/* Las tarjetas dejan de ser recuadros blancos y se vuelven columnas limpias */
 .cat-card {
   position: relative;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  padding: 36px 28px;
-  border-radius: 24px;
-  background: #ffffff; /* Tarjetas limpias en blanco puro */
-  color: var(--green, #0d2820);
+  align-items: center;
+  text-align: center;
+  padding: 0;
+  background: transparent !important; /* Sin fondo de caja blanca */
+  border: none !important;
+  box-shadow: none !important;
   text-decoration: none;
-  border: 1px solid rgba(13, 40, 32, 0.06);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
-  transition: all 0.35s cubic-bezier(0.25, 1, 0.5, 1);
-  overflow: hidden;
+  color: var(--green, #0d2820);
+  transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
-/* Efecto hover elegante: se eleva y cambia sutilmente el borde */
 .cat-card:hover {
-  transform: translateY(-8px);
-  border-color: rgba(13, 40, 32, 0.18);
-  box-shadow: 0 18px 40px rgba(13, 40, 32, 0.08);
-  background: #ffffffa2;
+  transform: translateY(-6px);
 }
 
-/* Contenedor de la imagen sin el círculo pesado de antes */
+/* Contenedor de la foto: Marco tipo cápsula / óvalo elegante */
 .cat-card .ico {
   display: flex;
   align-items: center;
-  justify-content: flex-start;
+  justify-content: center;
   width: 100%;
-  height: 72px;
-  margin-bottom: 20px;
-  background: transparent;
-  border-radius: 0;
+  max-width: 220px;       /* Ancho cómodo para el marco */
+  aspect-ratio: 1 / 1;    /* Proporción cuadrada o ligeramente ovalada */
+  margin: 0 auto 20px auto;
+  border-radius: 110px;   /* Bordes redondeados suaves estilo cápsula u óvalo */
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(13, 40, 32, 0.08); /* Sombra suave para la foto */
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
 }
 
+.cat-card:hover .ico {
+  box-shadow: 0 12px 32px rgba(13, 40, 32, 0.15);
+}
+
+/* La imagen ocupa todo el marco sin recortar exageradamente ni distorsionarse */
 .cat-card .ico img {
-  width: 64px;
-  height: 64px;
-  object-fit: contain;
-  transition: transform 0.3s ease;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;       /* Llena el marco sin deformarse */
+  object-position: center; /* Mantiene el centro de la foto enfocado */
+  transition: transform 0.5s ease;
 }
 
-/* Animación sutil de la ilustración al hacer hover en la tarjeta */
+/* Zoom suave a la imagen al pasar el mouse */
 .cat-card:hover .ico img {
-  transform: scale(1.08);
+  transform: scale(1.06);
 }
 
+/* Títulos y textos minimalistas centrados abajo */
 .cat-card h3 {
   font-family: var(--font, sans-serif);
-  font-size: 1.35rem;
+  font-size: 1.25rem;
   font-weight: 700;
   color: var(--green, #0d2820);
-  margin: 0 0 10px 0;
-  letter-spacing: -0.02em;
+  margin: 0 0 8px 0;
+  letter-spacing: -0.01em;
 }
 
 .cat-card p {
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   line-height: 1.5;
-  color: rgba(13, 40, 32, 0.7);
+  color: rgba(13, 40, 32, 0.75);
   margin: 0;
+  max-width: 240px;
 }
 
 /* ===== Galería ===== */
