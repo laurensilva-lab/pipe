@@ -1,0 +1,55 @@
+/* =====================================================================
+   PÁGINAS SUELTAS: 404 (404.html) y privacidad (privacidad.html)
+   Como el menú flota arriba, estas páginas dejan espacio para que no tape el título.
+   ===================================================================== */
+
+/* ---------- 404 ---------- */
+.notfound {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 70vh;
+  padding: 110px 20px 60px;
+  text-align: center;
+}
+
+.notfound h1 {
+  font-size: clamp(6rem, 22vw, 11rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -.05em;
+}
+
+.notfound h2 {
+  margin: 6px 0 12px;
+}
+
+.notfound .lead {
+  margin-bottom: 28px;
+}
+
+.notfound .hero-actions {
+  justify-content: center;
+}
+
+/* ---------- Privacidad ---------- */
+.legal {
+  max-width: 760px;
+  padding: clamp(100px, 14vw, 130px) 0 clamp(40px, 7vw, 80px);
+}
+
+.legal h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 800;
+  letter-spacing: -.02em;
+}
+
+.legal h2 {
+  margin: 28px 0 6px;
+  font-size: 1.25rem;
+}
+
+.legal p {
+  opacity: .88;
+}

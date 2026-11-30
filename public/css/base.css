@@ -1,0 +1,163 @@
+/* =====================================================================
+   BASE
+   Lo que usan TODAS las páginas: colores, tipografía, botones y
+   accesibilidad. Si querés cambiar los colores del sitio, es acá.
+   ===================================================================== */
+
+/* ---------- Colores y medidas (paleta del logo) ---------- */
+:root {
+  --cream: #F0EAD6;   /* fondo general */
+  --sand: #E4DAB9;    /* fondo de secciones alternas */
+  --green: #0D2820;   /* texto y botones */
+  --green-2: #17402F;
+  --accent: #C9774E;  /* detalles en terracota */
+
+  --radius: 18px;
+  --shadow: 0 12px 32px rgba(13, 40, 32, .14);
+
+  --font: 'Poppins', system-ui, sans-serif;
+  --script: 'Sacramento', cursive;   /* letra cursiva de los títulos chicos */
+}
+
+/* ---------- Reinicio ---------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 76px;            /* al ir a un #enlace, deja lugar para el menú fijo */
+  -webkit-text-size-adjust: 100%;      /* el celular no agranda el texto al girar */
+}
+
+body {
+  font-family: var(--font);
+  background: var(--cream);
+  color: var(--green);
+  line-height: 1.6;
+  overflow-x: clip;                    /* nunca debe aparecer scroll hacia los costados */
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+/* ---------- Estructura y textos ---------- */
+.container {
+  width: min(1120px, 92%);
+  margin-inline: auto;
+}
+
+.section {
+  padding: clamp(56px, 9vw, 104px) 0;
+}
+
+.eyebrow {
+  font-family: var(--script);
+  font-size: 2.1rem;
+  line-height: 1;
+  color: var(--accent);
+}
+
+h2 {
+  margin-top: 6px;
+  font-weight: 800;
+  font-size: clamp(1.9rem, 4vw, 2.8rem);
+  letter-spacing: -.02em;
+  line-height: 1.1;
+}
+
+.lead {
+  max-width: 50ch;
+  font-size: 1.1rem;
+  opacity: .85;
+}
+
+/* ---------- Botones ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 26px;
+  border: 2px solid var(--green);
+  border-radius: 999px;
+  background: var(--green);
+  color: var(--cream);
+  font: 600 .95rem var(--font);
+  text-decoration: none;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.btn.ghost {
+  background: transparent;
+  color: var(--green);
+}
+
+.btn.light {
+  background: var(--cream);
+  color: var(--green);
+  border-color: var(--cream);
+}
+
+.btn.ghost-light {
+  background: transparent;
+  color: var(--cream);
+  border-color: var(--cream);
+}
+
+/* Fila de botones (banner, contacto y página 404) */
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* ---------- Accesibilidad ---------- */
+
+/* Enlace "Saltar al contenido": solo aparece al navegar con teclado */
+.skip {
+  position: absolute;
+  left: -999px;
+  top: 8px;
+  z-index: 200;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--green);
+  color: var(--cream);
+  text-decoration: none;
+}
+
+.skip:focus {
+  left: 8px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.noscript {
+  padding: 40px 20px;
+  text-align: center;
+}
+
+/* Si la persona pidió "reducir movimiento" en su celular, se apagan las animaciones */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}

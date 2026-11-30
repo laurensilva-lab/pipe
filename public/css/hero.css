@@ -1,0 +1,302 @@
+/* =====================================================================
+   HERO · banner principal con fotos que cambian
+   (el HTML está en js/components/Hero.js)
+
+   De arriba hacia abajo, el banner se arma así:
+     - fondo: las fotos (.hs-stage) y un degradado para poder leer (.hs-shade)
+     - arriba a la derecha: la tarjeta "Ver fotos del evento" (.hs-card)
+     - al medio: las flechas ‹ › (.hs-arrows), SIEMPRE visibles
+     - abajo: el título y los botones (.hs-content)
+
+   Celular: ocupa toda la pantalla.
+   Escritorio: proporción 16:9, sin pasarse de la altura de la ventana.
+   ===================================================================== */
+
+.hero-slider {
+  --card-top: 84px;      /* distancia de la tarjeta al borde de arriba (deja libre el menú) */
+  --arrows-top: 176px;   /* las flechas se ubican debajo de la tarjeta */
+
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  overflow: hidden;
+  background: var(--green);
+  color: var(--cream);
+
+  /* Celular: pantalla completa (svh = alto real visible, sin contar la barra del navegador) */
+  height: 100vh;
+  height: 100svh;
+  min-height: 560px;
+}
+
+/* ---------- Fotos ---------- */
+.hs-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  cursor: pointer;
+  touch-action: pan-y;        /* se puede scrollear hacia abajo; el deslizado lateral lo maneja Hero.js */
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.hslide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity .9s cubic-bezier(.4, 0, .2, 1);
+}
+
+.hslide.is-active {
+  opacity: 1;
+}
+
+.hslide img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Degradado oscuro para que el texto se lea sobre cualquier foto */
+.hs-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(13, 40, 32, .35) 0%,
+    transparent 28%,
+    rgba(13, 40, 32, .25) 55%,
+    rgba(13, 40, 32, .8) 100%
+  );
+}
+
+/* ---------- Flechas ‹ › (siempre visibles) ---------- */
+.hs-arrows {
+  position: relative;
+  z-index: 2;
+  flex: 1;                    /* ocupa el espacio libre entre la tarjeta y el texto */
+  display: flex;
+  align-items: center;        /* las centra en ese espacio: nunca tapan el texto */
+  justify-content: space-between;
+  padding: var(--arrows-top) 12px 8px;
+  pointer-events: none;       /* lo que no es botón deja pasar el toque a la foto */
+}
+
+.hero-arrow {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0 0 3px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(240, 234, 214, .92);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: var(--green);
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, .25);
+  pointer-events: auto;
+  transition: background .2s ease, transform .2s ease;
+}
+
+.hero-arrow:hover {
+  background: var(--cream);
+  transform: scale(1.08);
+}
+
+/* ---------- Título y botones ---------- */
+.hs-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: 0 20px 92px;       /* el espacio de abajo deja libre el botón flotante de WhatsApp */
+  pointer-events: none;
+}
+
+.hs-content a {
+  pointer-events: auto;
+}
+
+.hs-copy {
+  max-width: 560px;
+}
+
+.hero-slider .eyebrow {
+  color: var(--sand);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, .55);
+}
+
+.hero-slider h1 {
+  margin: 6px 0 18px;
+  font-weight: 800;
+  font-size: clamp(2.2rem, 5.2vw + .5rem, 4rem);
+  line-height: 1.02;
+  letter-spacing: -.03em;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, .3);
+}
+
+.hero-slider .lead {
+  margin-bottom: 24px;
+  color: var(--cream);
+  font-weight: 400;
+  opacity: .95;
+}
+
+.hero-slider .btn {
+  background: var(--cream);
+  color: var(--green);
+  border-color: var(--cream);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .12);
+}
+
+.hero-slider .btn.ghost {
+  background: rgba(255, 255, 255, .15);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: var(--cream);
+  border-color: rgba(255, 255, 255, .5);
+}
+
+/* ---------- Tarjeta "Ver fotos del evento" ---------- */
+.hs-card {
+  position: absolute;
+  z-index: 3;
+  top: var(--card-top);
+  right: 12px;
+  max-width: calc(100% - 24px);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px 8px 8px;
+  border-radius: 18px;
+  background: rgba(240, 234, 214, .92);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  color: var(--green);
+  text-decoration: none;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .12);
+  transition: transform .25s ease;
+}
+
+.hs-card:hover {
+  transform: translateY(-2px);
+}
+
+.hs-card img {
+  width: 44px;
+  height: 56px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.hs-card span {
+  display: grid;
+  min-width: 0;
+  line-height: 1.25;
+}
+
+.hs-card strong {
+  font-size: .88rem;
+}
+
+.hs-card small {
+  font-size: .72rem;
+  opacity: .75;
+}
+
+.hs-card b {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+}
+
+/* =====================================================================
+   CELULAR CHICO (hasta 600 px)
+   ===================================================================== */
+@media (max-width: 600px) {
+  .hero-slider .lead {
+    display: none;            /* en pantallas chicas el título y los botones alcanzan */
+  }
+
+  /* Los dos botones comparten la fila; si no entran, pasan uno debajo del otro */
+  .hero-slider .btn {
+    flex: 1 1 auto;           /* cada botón se ajusta a su texto y se reparten el espacio que sobra */
+    justify-content: center;
+    padding: 12px 14px;
+    font-size: .9rem;
+  }
+}
+
+/* Celulares muy angostos (hasta 380 px): botones un poco más compactos para que entren en una fila */
+@media (max-width: 380px) {
+  .hero-slider .btn {
+    padding: 12px 10px;
+    font-size: .85rem;
+  }
+}
+
+/* =====================================================================
+   ESCRITORIO (desde 861 px)
+   ===================================================================== */
+@media (min-width: 861px) {
+  .hero-slider {
+    --card-top: 92px;
+    --arrows-top: 196px;
+
+    /* Proporción 16:9, pero nunca más alto que la ventana (así el texto no queda cortado) */
+    height: clamp(560px, 56.25vw, 100vh);
+    height: clamp(560px, 56.25vw, 100svh);
+  }
+
+  /* En escritorio el degradado va de izquierda a derecha, detrás del texto */
+  .hs-shade {
+    background: linear-gradient(90deg, rgba(13, 40, 32, .7) 0%, rgba(13, 40, 32, .3) 45%, transparent 100%);
+  }
+
+  .hs-arrows {
+    padding-inline: 24px;
+  }
+
+  .hero-arrow {
+    width: 48px;
+    height: 48px;
+  }
+
+  .hs-content {
+    padding: 0 64px 56px;
+  }
+
+  .hs-card {
+    right: 22px;
+    gap: 14px;
+    padding: 10px 14px 10px 10px;
+    border-radius: 20px;
+  }
+
+  .hs-card img {
+    width: 56px;
+    height: 70px;
+  }
+
+  .hs-card strong {
+    font-size: .95rem;
+  }
+
+  .hs-card small {
+    font-size: .78rem;
+  }
+}

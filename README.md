@@ -3,11 +3,37 @@
 JavaScript puro (módulos ES) + API en Vercel para el panel `/admin`.
 
 ## Estructura
-- `public/` → el sitio (index, 404, privacidad, admin, css, js, assets, robots, sitemap, manifest).
-- `public/js/config.js` → teléfono, Instagram, crédito, **categorías**, "cómo trabajamos" y **preguntas frecuentes**.
-- `public/js/data/works.js` → trabajos fijos.
-- `public/js/components/` → un archivo por sección.
-- `api/works.js` → API del panel. `vercel.json` → cabeceras de seguridad.
+```
+public/                      → el sitio completo
+├─ index.html, 404.html, privacidad.html, admin.html
+├─ css/
+│  ├─ styles.css             → solo junta los demás archivos (no tiene estilos propios)
+│  ├─ base.css               → colores, tipografía, botones, accesibilidad
+│  ├─ header.css             → logo y menú (escritorio y celular)
+│  ├─ hero.css               → banner principal
+│  ├─ services.css           → sección de servicios
+│  ├─ gallery.css            → galería de trabajos y fotos en pantalla completa
+│  ├─ sections.css           → cómo trabajamos, preguntas frecuentes, contacto
+│  ├─ footer.css             → pie de página y botón de WhatsApp
+│  ├─ admin.css              → panel /admin
+│  └─ pages.css              → páginas 404 y privacidad
+├─ js/
+│  ├─ config.js              → teléfono, Instagram, categorías, fotos del banner, preguntas frecuentes
+│  ├─ data/works.js          → trabajos fijos de la galería (acá se agregan fotos nuevas)
+│  ├─ components/            → un archivo por sección (Header, Hero, Gallery, Footer...)
+│  ├─ main.js                → arma la página de inicio
+│  └─ page.js, admin.js, api.js, utils.js
+└─ assets/                   → imágenes (hero/, icons/, works/ y works/thumbs/)
+api/works.js                 → API del panel
+vercel.json                  → cabeceras de seguridad
+```
+
+## Cómo agregar fotos a la galería
+1. Copiá las fotos a `public/assets/works/` (JPG de 1050 x 1400 px aprox., livianas: 150–350 KB).
+2. Hacé una miniatura de 160 x 200 px (WebP) en `public/assets/works/thumbs/`.
+3. Sumá el trabajo en `public/js/data/works.js` copiando uno de los bloques que ya están. La `category` define en qué filtro aparece (`bodas`, `cumpleanos`, `baby-shower`, `juegos`).
+
+También se pueden subir desde `/admin` sin tocar código.
 
 ## Publicar en Vercel
 1. Subí la carpeta a GitHub e importala en Vercel (el `vercel.json` ya indica `public` como carpeta de salida).

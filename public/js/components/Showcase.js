@@ -24,8 +24,9 @@ export function bindShowcase(root, list) {
     photo = k;
     [...dots.children].forEach((d, n) => d.classList.toggle('active', n === k));
     badge.textContent = `${k + 1}/${shots}`;
-    prev.hidden = k === 0 || shots < 2;
-    next.hidden = k === shots - 1 || shots < 2;
+    // Las flechas siempre se ven; en la primera/última foto la que no sirve queda apagada
+    prev.disabled = k === 0;
+    next.disabled = k === shots - 1;
     expand.dataset.i = k;
   };
   const goPhoto = (k) => {
@@ -74,6 +75,7 @@ export function bindShowcase(root, list) {
     $('[data-cat]').textContent = categoryLabel(w.category);
     $('[data-count]').textContent = `${i + 1} / ${list.length}`;
     badge.hidden = shots < 2;
+    prev.hidden = next.hidden = shots < 2;   // con una sola foto no hace falta pasar de foto
     setPhoto(0);
     thumbs.forEach((t, k) => {
       t.classList.toggle('active', k === i);

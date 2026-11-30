@@ -7,7 +7,7 @@ import { bindShowcase, selectWork } from './components/Showcase.js';
 import { Process } from './components/Process.js';
 import { Faq } from './components/Faq.js';
 import { Contact } from './components/Contact.js';
-import { Footer } from './components/Footer.js';
+import { Footer, bindFooter } from './components/Footer.js';
 import { openLightbox } from './components/Lightbox.js';
 
 const state = { works: [], filter: 'todos' };
@@ -17,6 +17,7 @@ const renderGallery = () => { const root = $('#gallery-root'); root.innerHTML = 
 $('#app').innerHTML = `${Header()}<main id="contenido">${Hero()}${Categories()}<div id="gallery-root"></div>${Process()}${Faq()}${Contact()}</main>${Footer()}`;
 renderGallery();
 bindMenu();
+bindFooter();
 
 // Lleva a la galería y deja elegido el trabajo pedido (desde el carrusel del inicio)
 let wanted = null;
