@@ -56,7 +56,6 @@ function panelView() {
     <form class="card" id="up">
       <label>Categoría<select name="category">${CATEGORIES.map((c) => `<option value="${esc(c.id)}">${esc(c.label)}</option>`).join('')}</select></label>
       <label>Título<input name="title" required maxlength="80" placeholder="Ej: Cumple de Lilo & Stitch"></label>
-      <label>Descripción (opcional)<input name="description" maxlength="160"></label>
       <label>Fotos (hasta 12)<input type="file" name="files" accept="image/*" multiple required></label>
       <button class="btn">Publicar</button>
       <p id="status" class="muted" role="status"></p>
@@ -78,7 +77,7 @@ function panelView() {
       }
       let thumb;
       try { status.textContent = 'Preparando miniatura…'; thumb = (await upload(await thumbOf(files[0]))).url; } catch (err) { if (err.status === 401) throw err; }
-      await api('', json({ category: data.get('category'), title: data.get('title'), description: data.get('description'), images, thumb }));
+      await api('', json({ category: data.get('category'), title: data.get('title'), images, thumb }));
       form.reset(); status.textContent = '¡Publicado! ✅'; renderList();
     } catch (err) { onError(err) ?? (status.textContent = 'Error: ' + err.message); }
   };

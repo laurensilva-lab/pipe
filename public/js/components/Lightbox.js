@@ -16,7 +16,7 @@ export function openLightbox(work, start = 0) {
       ${many ? '<button class="lb-nav prev" data-a="prev" aria-label="Anterior">‹</button><button class="lb-nav next" data-a="next" aria-label="Siguiente">›</button>' : ''}
       <figure>
         <img src="${esc(work.images[i])}" alt="${esc(work.title)} (foto ${i + 1})">
-        <figcaption><strong>${esc(work.title)}</strong>${work.description ? ` · ${esc(work.description)}` : ''}${many ? ` <span>${i + 1}/${work.images.length}</span>` : ''}</figcaption>
+        <figcaption><strong>${esc(work.title)}</strong>${many ? ` <span>${i + 1}/${work.images.length}</span>` : ''}</figcaption>
       </figure>`;
   };
   const go = (d) => { i = (i + d + work.images.length) % work.images.length; draw(); };

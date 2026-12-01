@@ -71,9 +71,10 @@ export function bindShowcase(root, list) {
     slides.setAttribute('aria-label', `Fotos de ${w.title}`);
     expand.dataset.work = w.id;
     $('[data-title]').textContent = w.title;
-    $('[data-desc]').textContent = w.description || '';
     $('[data-cat]').textContent = categoryLabel(w.category);
-    $('[data-count]').textContent = `${i + 1} / ${list.length}`;
+    const count = $('[data-count]');
+    count.textContent = `${i + 1} / ${list.length}`;
+    count.hidden = list.length < 2;   // con un solo trabajo no hace falta contarlo
     badge.hidden = shots < 2;
     prev.hidden = next.hidden = shots < 2;   // con una sola foto no hace falta pasar de foto
     setPhoto(0);

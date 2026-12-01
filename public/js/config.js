@@ -20,7 +20,7 @@ export const CATEGORIES = [
 export const HERO_IMAGES = [
   { src: '/assets/hero/slide-stitch.jpg', thumb: '/assets/works/thumbs/stitch.webp', work: 's-stitch', caption: 'Lilo & Stitch', alt: 'Arco de globos y mesa de dulces de Lilo & Stitch' },
   { src: '/assets/hero/slide-masha.jpg', thumb: '/assets/works/thumbs/masha.webp', work: 's-masha', caption: 'Masha y el Oso', alt: 'Cumpleaños de Masha y el Oso con troncos y hongos' },
-  { src: '/assets/hero/slide-babyshower.jpg', thumb: '/assets/works/thumbs/babyshower.webp', work: 's-reveal', caption: 'Baby shower', alt: 'Revelación de género con conejitos y arco de globos' },
+  { src: '/assets/hero/slide-babyshower.jpg', thumb: '/assets/works/thumbs/babyshower.webp', work: 's-bunny', caption: 'Baby shower', alt: 'Baby shower de Bugs Bunny y Lola con arco de globos' },
 ];
 
 // "Cómo trabajamos" (editable)

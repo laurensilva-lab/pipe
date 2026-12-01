@@ -86,13 +86,13 @@ export default async function handler(req, res) {
     }
 
     if (req.method === 'POST') {
-      const { category, title, description, images, thumb } = req.body || {};
+      const { category, title, images, thumb } = req.body || {};
       const t = clean(title, 80);
       if (!CATEGORIES.some((c) => c.id === category) || !t || !Array.isArray(images) || !images.length
         || images.length > MAX_PHOTOS || !images.every(okUrl) || (thumb && !okUrl(thumb))) return res.status(400).json({ error: 'Datos inválidos' });
       const works = await read();
       if (works.length >= MAX_WORKS) return res.status(400).json({ error: 'Límite de trabajos alcanzado' });
-      works.push({ id: `w${Date.now()}`, category, title: t, description: clean(description, 160), images, ...(thumb ? { thumb } : {}) });
+      works.push({ id: `w${Date.now()}`, category, title: t, images, ...(thumb ? { thumb } : {}) });
       await write(works);
       return res.json({ ok: true });
     }
