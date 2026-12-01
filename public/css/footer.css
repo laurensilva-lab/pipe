@@ -1,20 +1,30 @@
 /* =====================================================================
-   PIE DE PÁGINA (compacto) y botón flotante de WhatsApp
+   PIE DE PÁGINA (compacto, en dos bloques) y botón flotante de WhatsApp
    (el HTML está en js/components/Footer.js)
+
+   Escritorio: arriba, la marca a la izquierda y enlaces + redes a la derecha.
+               Abajo, una línea fina con derechos (izq.) y créditos (der.).
+   Celular:    marca + redes en la primera fila, enlaces debajo y los
+               textos legales apilados.
    ===================================================================== */
 
 .footer {
-  padding: 26px 0 22px;
+  padding: 20px 0 16px;
   background: var(--green);
   color: var(--cream);
-  text-align: center;
 }
 
-.footer-inner {
+/* ---------- Fila de arriba ---------- */
+.footer-top {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
+  gap: 14px 28px;
+}
+
+.footer-brand {
+  display: block;
+  margin-right: auto;        /* empuja enlaces y redes hacia la derecha */
 }
 
 .footer-logo {
@@ -25,13 +35,12 @@
 .footer-links {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  gap: 2px 16px;
+  gap: 2px 22px;
 }
 
 .footer-links a {
-  padding: 6px 2px;          /* agranda la zona de toque sin agrandar el texto */
-  font-size: .85rem;
+  padding: 6px 0;            /* agranda la zona de toque sin agrandar el texto */
+  font-size: .88rem;
   text-decoration: none;
   opacity: .85;
 }
@@ -39,6 +48,40 @@
 .footer-links a:hover {
   color: var(--sand);
   opacity: 1;
+}
+
+/* ---------- Íconos de Instagram y WhatsApp ---------- */
+.footer-social {
+  display: flex;
+  gap: 10px;
+}
+
+.social-btn {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(240, 234, 214, .35);
+  border-radius: 50%;
+  color: var(--cream);
+  transition: background .2s, color .2s, border-color .2s;
+}
+
+.social-btn:hover {
+  background: var(--cream);
+  border-color: var(--cream);
+  color: var(--green);
+}
+
+/* ---------- Fila de abajo: derechos y créditos ---------- */
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 20px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(240, 234, 214, .15);
 }
 
 .copy {
@@ -62,6 +105,40 @@
   -webkit-tap-highlight-color: transparent;
 }
 
+/* ---------- Celular (hasta 640 px) ---------- */
+@media (max-width: 640px) {
+  .footer-top {
+    gap: 8px 16px;
+  }
+
+  /* Las redes suben a la derecha de la marca y los enlaces pasan a la fila de abajo */
+  .footer-social {
+    order: 2;
+  }
+
+  .footer-links {
+    order: 3;
+    width: 100%;
+    gap: 0 20px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    margin-top: 8px;
+  }
+}
+
+/* Celulares muy angostos: enlaces un poco más juntos para que entren en una sola línea */
+@media (max-width: 360px) {
+  .footer-links {
+    gap: 0 14px;
+  }
+
+  .footer-links a {
+    font-size: .82rem;
+  }
+}
+
 /* ---------- Botón flotante de WhatsApp ---------- */
 .wa-float {
   position: fixed;
@@ -74,8 +151,7 @@
   height: 56px;
   border-radius: 50%;
   background: #25D366;
-  font-size: 1.6rem;
-  text-decoration: none;
+  color: #fff;
   box-shadow: var(--shadow);
   transition: .2s;
 }

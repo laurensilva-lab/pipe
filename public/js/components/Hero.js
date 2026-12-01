@@ -39,8 +39,8 @@ export const Hero = () => {
 
   <div class="container hs-content">
     <div class="hs-copy">
-      <p class="eyebrow">Hacemos de cada evento un recuerdo</p>
-      <h1>Decoración que da vida a tus momentos</h1>
+      <p class="eyebrow">Cada detalle cuenta</p>
+      <h1>Decoración con cariño para tus celebraciones</h1>
       <p class="lead">Bodas, cumpleaños y baby showers con ambientaciones únicas, y alquiler de juegos para que todos disfruten.</p>
       <div class="hero-actions">
         <a class="btn" href="${waLink('Hola! Quiero cotizar la decoración de un evento')}" target="_blank" rel="noopener">Pedir presupuesto</a>

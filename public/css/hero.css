@@ -25,10 +25,10 @@
   background: var(--green);
   color: var(--cream);
 
-  /* Celular: pantalla completa (svh = alto real visible, sin contar la barra del navegador) */
-  height: 100vh;
-  height: 100svh;
-  min-height: 560px;
+  /* Celular: como mínimo pantalla completa (svh = alto real visible, sin contar la barra del
+     navegador). Si el contenido no entra, por ejemplo con el celular acostado, el banner crece. */
+  min-height: max(560px, 100vh);
+  min-height: max(560px, 100svh);
 }
 
 /* ---------- Fotos ---------- */
@@ -251,24 +251,43 @@
 
 /* =====================================================================
    ESCRITORIO (desde 861 px)
+   Las fotos son verticales, así que ocupar todo el ancho las recortaría y
+   agrandaría demasiado. Por eso se divide en dos:
+     izquierda → texto sobre fondo verde
+     derecha   → la foto (--photo-w), casi sin recortar
    ===================================================================== */
 @media (min-width: 861px) {
   .hero-slider {
     --card-top: 92px;
-    --arrows-top: 196px;
+    --photo-w: 56%;           /* ancho de la foto; el resto es del texto */
+
+    justify-content: flex-end;
+    min-height: 560px;
 
     /* Proporción 16:9, pero nunca más alto que la ventana (así el texto no queda cortado) */
     height: clamp(560px, 56.25vw, 100vh);
     height: clamp(560px, 56.25vw, 100svh);
   }
 
-  /* En escritorio el degradado va de izquierda a derecha, detrás del texto */
-  .hs-shade {
-    background: linear-gradient(90deg, rgba(13, 40, 32, .7) 0%, rgba(13, 40, 32, .3) 45%, transparent 100%);
+  .hs-stage {
+    left: auto;
+    width: var(--photo-w);
   }
 
+  /* Verde sólido detrás del texto que se funde suavemente con la foto */
+  .hs-shade {
+    background: linear-gradient(
+      90deg,
+      var(--green) calc(100% - var(--photo-w)),
+      rgba(13, 40, 32, 0) calc(100% - var(--photo-w) + 16%)
+    );
+  }
+
+  /* Las flechas van sobre la foto, centradas a lo alto */
   .hs-arrows {
-    padding-inline: 24px;
+    position: absolute;
+    inset: 0;
+    padding: 0 24px 0 calc(100% - var(--photo-w) + 24px);
   }
 
   .hero-arrow {
@@ -278,6 +297,10 @@
 
   .hs-content {
     padding: 0 64px 56px;
+  }
+
+  .hs-copy {
+    max-width: min(540px, calc(44vw - 64px));   /* el texto no invade la foto */
   }
 
   .hs-card {
