@@ -9,6 +9,11 @@
    Así la galería ocupa siempre el mismo alto, sin importar cuántos trabajos haya.
    ===================================================================== */
 
+/* Fondo de la sección: salvia suave */
+.gallery {
+  background: var(--sage);
+}
+
 /* ---------- Filtros por categoría ("Todos", "Bodas", ...) ---------- */
 .pills {
   display: flex;
@@ -50,7 +55,7 @@
   aspect-ratio: 4 / 5;
   border-radius: var(--radius);
   overflow: hidden;
-  background: var(--sand);
+  background: var(--sage-deep);
   box-shadow: var(--shadow);
 }
 
@@ -98,7 +103,7 @@
 
 .count {
   left: 12px;
-  background: rgba(13, 40, 32, .72);
+  background: rgba(var(--green-rgb), .72);
   color: var(--cream);
 }
 
@@ -126,7 +131,7 @@
   padding: 0 0 3px;
   border: 0;
   border-radius: 50%;
-  background: rgba(240, 234, 214, .95);
+  background: rgba(var(--paper-rgb), .95);
   color: var(--green);
   font: 400 1.9rem/1 var(--font);
   cursor: pointer;
@@ -161,7 +166,7 @@
   padding: 0;
   border: 0;
   border-radius: 50%;
-  background: rgba(240, 234, 214, .92);
+  background: rgba(var(--paper-rgb), .92);
   color: var(--green);
   cursor: pointer;
 }
@@ -201,7 +206,7 @@
   display: flex;
   flex-direction: column;
   padding: 40px 60px 16px 18px;    /* a la derecha queda lugar para el botón de pantalla completa */
-  background: linear-gradient(transparent, rgba(13, 40, 32, .88));
+  background: linear-gradient(transparent, rgba(var(--green-rgb), .88));
   color: var(--cream);
   pointer-events: none;
 }
@@ -239,7 +244,7 @@
   border: 0;
   border-radius: 12px;
   overflow: hidden;
-  background: var(--sand);
+  background: var(--sage-deep);
   cursor: pointer;
   scroll-snap-align: center;
   filter: grayscale(1);
@@ -338,7 +343,7 @@
   display: grid;
   place-items: center;
   padding: 20px;
-  background: rgba(13, 40, 32, .94);
+  background: rgba(var(--green-rgb), .94);
 }
 
 .lightbox figure {
@@ -370,7 +375,7 @@
   height: 46px;
   border: 0;
   border-radius: 50%;
-  background: rgba(240, 234, 214, .15);
+  background: rgba(var(--paper-rgb), .15);
   color: var(--cream);
   font-size: 1.8rem;
   cursor: pointer;
@@ -378,7 +383,7 @@
 
 .lb-close:hover,
 .lb-nav:hover {
-  background: rgba(240, 234, 214, .3);
+  background: rgba(var(--paper-rgb), .3);
 }
 
 .lb-close {

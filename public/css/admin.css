@@ -38,7 +38,7 @@
   gap: 14px;
   padding: 24px;
   border-radius: var(--radius);
-  background: #fff8;
+  background: var(--card);
   box-shadow: var(--shadow);
 }
 
@@ -53,7 +53,7 @@
 .card input,
 .card select {
   padding: 11px 14px;
-  border: 1.5px solid rgba(13, 40, 32, .25);
+  border: 1.5px solid rgba(var(--green-rgb), .25);
   border-radius: 12px;
   background: var(--cream);
   color: var(--green);
@@ -87,7 +87,7 @@
   gap: 14px;
   padding: 10px 14px;
   border-radius: 14px;
-  background: #fff8;
+  background: var(--card);
 }
 
 .admin-item img {

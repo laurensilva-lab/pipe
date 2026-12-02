@@ -4,16 +4,44 @@
    accesibilidad. Si querés cambiar los colores del sitio, es acá.
    ===================================================================== */
 
-/* ---------- Colores y medidas (paleta del logo) ---------- */
-:root {
-  --cream: #F0EAD6;   /* fondo general */
-  --sand: #E4DAB9;    /* fondo de secciones alternas */
-  --green: #0D2820;   /* texto y botones */
-  --green-2: #17402F;
-  --accent: #C9774E;  /* detalles en terracota */
+/* ---------- Paleta de colores ----------
+   Es la ÚNICA fuente de colores del sitio: en el resto de los archivos solo se
+   usan estas variables. Si querés cambiar el look, cambialos acá.
 
-  --radius: 18px;
-  --shadow: 0 12px 32px rgba(13, 40, 32, .14);
+   Cómo se reparten los fondos:
+     marfil  → secciones claras (servicios, proceso)
+     salvia  → secciones claras alternas (galería, preguntas)
+     verde   → momentos fuertes (banner, contacto, pie de página)
+     terracota → solo detalles: títulos cursivos, "+", flechas
+*/
+:root {
+  /* Verdes de la marca */
+  --green: #0D2820;            /* texto, botones y bandas oscuras */
+  --green-2: #17402F;          /* verde un poco más claro (al pasar el mouse) */
+  --green-deep: #091D17;       /* pie de página */
+  --green-rgb: 13, 40, 32;     /* el mismo verde, para usarlo con transparencia */
+
+  /* Fondos claros */
+  --paper: #FBF8F1;            /* marfil cálido: fondo principal */
+  --paper-rgb: 251, 248, 241;
+  --sage: #E8EDE0;             /* verde salvia muy suave: fondo alterno */
+  --sage-deep: #D3DDC8;        /* marcos y fondos mientras carga una foto */
+  --card: #FFFEFB;             /* tarjetas */
+  --line: rgba(var(--green-rgb), .10);   /* bordes finos */
+
+  /* Terracota */
+  --accent: #C9774E;           /* detalles (íconos, botones chicos) */
+  --clay: #AE5C37;             /* terracota oscuro: textos sobre fondo claro */
+  --clay-rgb: 174, 92, 55;
+  --accent-rgb: 201, 119, 78;
+  --clay-soft: #F2CFB8;        /* terracota claro: textos sobre fondo oscuro */
+
+  --cream: var(--paper);       /* nombre anterior del marfil, por compatibilidad */
+
+  /* Formas y sombras */
+  --radius: 20px;
+  --shadow: 0 14px 34px rgba(var(--green-rgb), .13);
+  --shadow-soft: 0 6px 20px rgba(var(--green-rgb), .07);
 
   --font: 'Poppins', system-ui, sans-serif;
   --script: 'Sacramento', cursive;   /* letra cursiva de los títulos chicos */
@@ -33,7 +61,7 @@ html {
 
 body {
   font-family: var(--font);
-  background: var(--cream);
+  background: var(--paper);
   color: var(--green);
   line-height: 1.6;
   overflow-x: clip;                    /* nunca debe aparecer scroll hacia los costados */
@@ -62,7 +90,7 @@ a {
   font-family: var(--script);
   font-size: 2.1rem;
   line-height: 1;
-  color: var(--accent);
+  color: var(--clay);
 }
 
 h2 {
@@ -106,15 +134,15 @@ h2 {
 }
 
 .btn.light {
-  background: var(--cream);
+  background: var(--paper);
   color: var(--green);
-  border-color: var(--cream);
+  border-color: var(--paper);
 }
 
 .btn.ghost-light {
   background: transparent;
-  color: var(--cream);
-  border-color: var(--cream);
+  color: var(--paper);
+  border-color: var(--paper);
 }
 
 /* Fila de botones (banner, contacto y página 404) */

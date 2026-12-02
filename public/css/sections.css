@@ -16,9 +16,10 @@
 
 .steps li {
   padding: 28px;
+  border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: rgba(255, 255, 255, .53);
-  box-shadow: var(--shadow);
+  background: var(--card);
+  box-shadow: var(--shadow-soft);
 }
 
 .step-n {
@@ -45,7 +46,7 @@
 
 /* ---------- Preguntas frecuentes ---------- */
 .faq {
-  background: var(--sand);
+  background: var(--sage);
 }
 
 .faq-list {
@@ -58,8 +59,14 @@
 
 .faq details {
   padding: 4px 22px;
-  border-radius: 14px;
-  background: var(--cream);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--card);
+  transition: box-shadow .25s ease;
+}
+
+.faq details[open] {
+  box-shadow: var(--shadow-soft);
 }
 
 .faq summary {
@@ -81,7 +88,7 @@
   content: '+';
   font-size: 1.4rem;
   line-height: 1;
-  color: var(--accent);
+  color: var(--clay);
 }
 
 .faq details[open] summary::after {
@@ -93,27 +100,24 @@
   opacity: .85;
 }
 
-/* ---------- Contacto ---------- */
+/* ---------- Contacto: banda verde con un brillo terracota muy suave ---------- */
 .contact {
-  background: var(--cream);
+  background:
+    radial-gradient(60% 90% at 50% 0%, rgba(var(--accent-rgb), .22), transparent 70%),
+    var(--green);
+  color: var(--paper);
   text-align: center;
+}
+
+.contact .eyebrow {
+  color: var(--clay-soft);
 }
 
 .contact .lead {
   margin: 14px auto 28px;
+  opacity: .88;
 }
 
 .contact .hero-actions {
   justify-content: center;
-}
-
-.contact .btn.light {
-  background: var(--green);
-  color: var(--cream);
-  border-color: var(--green);
-}
-
-.contact .btn.ghost-light {
-  color: var(--green);
-  border-color: var(--green);
 }

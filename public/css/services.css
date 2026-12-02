@@ -6,7 +6,7 @@
 
 .cats {
   padding: 90px 0;
-  background: var(--sand);
+  background: var(--paper);
   text-align: center;
 }
 
@@ -43,12 +43,13 @@
   margin: 0 auto 20px;
   border-radius: 110px;
   overflow: hidden;
-  box-shadow: 0 8px 24px rgba(13, 40, 32, .08);
+  /* aro fino separado de la foto + sombra suave */
+  box-shadow: 0 0 0 6px var(--paper), 0 0 0 7px rgba(var(--green-rgb), .14), 0 14px 30px rgba(var(--green-rgb), .10);
   transition: box-shadow .35s ease;
 }
 
 .cat-card:hover .ico {
-  box-shadow: 0 12px 32px rgba(13, 40, 32, .15);
+  box-shadow: 0 0 0 6px var(--paper), 0 0 0 7px rgba(var(--clay-rgb), .55), 0 18px 36px rgba(var(--green-rgb), .16);
 }
 
 .cat-card .ico img {
@@ -74,7 +75,7 @@
   max-width: 240px;
   font-size: .92rem;
   line-height: 1.5;
-  color: rgba(13, 40, 32, .75);
+  color: rgba(var(--green-rgb), .75);
 }
 
 /* ---------- Celular: dos servicios por fila, así no hay que scrollear tanto ---------- */

@@ -69,10 +69,12 @@
   pointer-events: none;
   background: linear-gradient(
     180deg,
-    rgba(13, 40, 32, .35) 0%,
-    transparent 28%,
-    rgba(13, 40, 32, .25) 55%,
-    rgba(13, 40, 32, .8) 100%
+    rgba(var(--green-rgb), .38) 0%,       /* arriba: se leen el logo y el menú */
+    rgba(var(--green-rgb), 0) 24%,
+    rgba(var(--green-rgb), 0) 36%,        /* en el tramo de arriba la foto se ve limpia, sin tinte */
+    rgba(var(--green-rgb), .6) 56%,
+    rgba(var(--green-rgb), .88) 78%,      /* abajo: se leen el título y los botones */
+    rgba(var(--green-rgb), .92) 100%
   );
 }
 
@@ -96,7 +98,7 @@
   padding: 0 0 3px;
   border: 0;
   border-radius: 50%;
-  background: rgba(240, 234, 214, .92);
+  background: rgba(var(--paper-rgb), .92);
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
   color: var(--green);
@@ -131,7 +133,7 @@
 }
 
 .hero-slider .eyebrow {
-  color: var(--sand);
+  color: var(--clay-soft);
   text-shadow: 0 1px 8px rgba(0, 0, 0, .55);
 }
 
@@ -178,7 +180,7 @@
   gap: 12px;
   padding: 8px 12px 8px 8px;
   border-radius: 18px;
-  background: rgba(240, 234, 214, .92);
+  background: rgba(var(--paper-rgb), .92);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
   color: var(--green);
@@ -279,7 +281,7 @@
     background: linear-gradient(
       90deg,
       var(--green) calc(100% - var(--photo-w)),
-      rgba(13, 40, 32, 0) calc(100% - var(--photo-w) + 16%)
+      rgba(var(--green-rgb), 0) calc(100% - var(--photo-w) + 16%)
     );
   }
 
