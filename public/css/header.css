@@ -88,8 +88,8 @@
 }
 
 .nav .btn:hover {
-  background: var(--card);
-  border-color: var(--card);
+  background: var(--paper);
+  border-color: var(--paper);
 }
 
 /* ---------- Botón ☰ (solo se ve en celular) ---------- */
@@ -195,7 +195,7 @@
   }
 
   .nav a:not(.btn):hover {
-    background: var(--sage);
+    background: var(--paper-2);
     transform: none;
     box-shadow: none;
   }

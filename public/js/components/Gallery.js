@@ -38,7 +38,7 @@ export function Gallery(state) {
     </div>`;
 
   return `
-  <section class="section gallery" id="trabajos">
+  <section class="section gallery folder" id="trabajos">
     <div class="container">
       <p class="eyebrow">Nuestros trabajos</p>
       <h2>Galería de eventos</h2>

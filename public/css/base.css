@@ -8,33 +8,26 @@
    Es la ÚNICA fuente de colores del sitio: en el resto de los archivos solo se
    usan estas variables. Si querés cambiar el look, cambialos acá.
 
-   Cómo se reparten los fondos:
-     marfil  → secciones claras (servicios, proceso)
-     salvia  → secciones claras alternas (galería, preguntas)
-     verde   → momentos fuertes (banner, contacto, pie de página)
-     terracota → solo detalles: títulos cursivos, "+", flechas
+   Todo el sitio vive sobre el mismo marfil (el de la imagen de referencia).
+   Las secciones se distinguen por un borde fino y una sombra suave (ver folders.css),
+   no por cambiar de color de fondo.
 */
 :root {
-  /* Verdes de la marca */
-  --green: #0D2820;            /* texto, botones y bandas oscuras */
-  --green-2: #17402F;          /* verde un poco más claro (al pasar el mouse) */
-  --green-deep: #091D17;       /* pie de página */
+  /* Marfil */
+  --paper: #FEFAEF;            /* fondo de TODO el sitio */
+  --paper-rgb: 254, 250, 239;
+  --paper-2: #F4EEDC;          /* un tono más oscuro del mismo marfil: fondos de carga y al pasar el mouse */
+
+  /* Verde de la marca: se usa como "tinta" (textos, botones, bordes) */
+  --green: #0D2820;
+  --green-2: #17402F;          /* un poco más claro, al pasar el mouse */
   --green-rgb: 13, 40, 32;     /* el mismo verde, para usarlo con transparencia */
+  --line: rgba(var(--green-rgb), .14);   /* bordes finos */
 
-  /* Fondos claros */
-  --paper: #FBF8F1;            /* marfil cálido: fondo principal */
-  --paper-rgb: 251, 248, 241;
-  --sage: #E8EDE0;             /* verde salvia muy suave: fondo alterno */
-  --sage-deep: #D3DDC8;        /* marcos y fondos mientras carga una foto */
-  --card: #FFFEFB;             /* tarjetas */
-  --line: rgba(var(--green-rgb), .10);   /* bordes finos */
-
-  /* Terracota */
-  --accent: #C9774E;           /* detalles (íconos, botones chicos) */
-  --clay: #AE5C37;             /* terracota oscuro: textos sobre fondo claro */
+  /* Terracota: solo detalles */
+  --accent: #C9774E;           /* íconos y botones chicos */
+  --clay: #AE5C37;             /* títulos cursivos (se lee bien sobre el marfil) */
   --clay-rgb: 174, 92, 55;
-  --accent-rgb: 201, 119, 78;
-  --clay-soft: #F2CFB8;        /* terracota claro: textos sobre fondo oscuro */
 
   --cream: var(--paper);       /* nombre anterior del marfil, por compatibilidad */
 
@@ -55,7 +48,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 76px;            /* al ir a un #enlace, deja lugar para el menú fijo */
+  scroll-padding-top: 14px;            /* al ir a un #enlace, la sección queda casi pegada arriba */
   -webkit-text-size-adjust: 100%;      /* el celular no agranda el texto al girar */
 }
 

@@ -9,15 +9,18 @@ import { Faq } from './components/Faq.js';
 import { Contact } from './components/Contact.js';
 import { Footer, bindFooter } from './components/Footer.js';
 import { openLightbox } from './components/Lightbox.js';
+import { bindFolders, refreshFolders } from './folders.js';
 
 const state = { works: [], filter: 'todos' };
 const $ = (s) => document.querySelector(s);
-const renderGallery = () => { const root = $('#gallery-root'); root.innerHTML = Gallery(state); bindShowcase(root, visibleWorks(state)); };
+const renderGallery = () => { const root = $('#gallery-root'); root.innerHTML = Gallery(state); bindShowcase(root, visibleWorks(state)); refreshFolders(); };
 
-$('#app').innerHTML = `${Header()}<main id="contenido">${Hero()}${Categories()}<div id="gallery-root"></div>${Process()}${Faq()}${Contact()}</main>${Footer()}`;
+// .stack agrupa todas las hojas (carpetas) para que se puedan apilar al hacer scroll (ver folders.js)
+$('#app').innerHTML = `${Header()}<div class="stack"><main id="contenido">${Hero()}${Categories()}<div id="gallery-root"></div>${Process()}${Faq()}${Contact()}</main>${Footer()}</div>`;
 renderGallery();
 bindMenu();
 bindFooter();
+bindFolders();
 
 // Lleva a la galería y deja elegido el trabajo pedido (desde el carrusel del inicio)
 let wanted = null;

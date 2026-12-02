@@ -2,28 +2,21 @@
    HERO · banner principal con fotos que cambian
    (el HTML está en js/components/Hero.js)
 
-   De arriba hacia abajo, el banner se arma así:
-     - fondo: las fotos (.hs-stage) y un degradado para poder leer (.hs-shade)
-     - arriba a la derecha: la tarjeta "Ver fotos del evento" (.hs-card)
-     - al medio: las flechas ‹ › (.hs-arrows), SIEMPRE visibles
-     - abajo: el título y los botones (.hs-content)
+   Sin degradados ni tintes sobre las fotos: el texto va en una "hoja" de
+   marfil, así que no hace falta oscurecer nada para poder leerlo.
 
-   Celular: ocupa toda la pantalla.
-   Escritorio: proporción 16:9, sin pasarse de la altura de la ventana.
+   Celular:     la foto arriba y la hoja con el texto debajo (esquinas redondeadas).
+   Escritorio:  el texto a la izquierda y la foto a la derecha, como una tarjeta.
+
+   Partes: .hs-media (foto + tarjeta + flechas) y .hs-content (la hoja de texto).
    ===================================================================== */
 
 .hero-slider {
-  --card-top: 84px;      /* distancia de la tarjeta al borde de arriba (deja libre el menú) */
-  --arrows-top: 176px;   /* las flechas se ubican debajo de la tarjeta */
-
   position: relative;
-  isolation: isolate;
   display: flex;
   flex-direction: column;
   width: 100%;
-  overflow: hidden;
-  background: var(--green);
-  color: var(--cream);
+  background: var(--paper);
 
   /* Celular: como mínimo pantalla completa (svh = alto real visible, sin contar la barra del
      navegador). Si el contenido no entra, por ejemplo con el celular acostado, el banner crece. */
@@ -31,11 +24,18 @@
   min-height: max(560px, 100svh);
 }
 
-/* ---------- Fotos ---------- */
+/* ---------- Foto ---------- */
+.hs-media {
+  position: relative;
+  flex: 1;                   /* ocupa todo el alto que no use el texto */
+  min-height: 300px;
+  overflow: hidden;
+  background: var(--paper-2);
+}
+
 .hs-stage {
   position: absolute;
   inset: 0;
-  z-index: 0;
   cursor: pointer;
   touch-action: pan-y;        /* se puede scrollear hacia abajo; el deslizado lateral lo maneja Hero.js */
   -webkit-user-select: none;
@@ -61,131 +61,26 @@
   object-position: center;
 }
 
-/* Degradado oscuro para que el texto se lea sobre cualquier foto */
-.hs-shade {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  background: linear-gradient(
-    180deg,
-    rgba(var(--green-rgb), .38) 0%,       /* arriba: se leen el logo y el menú */
-    rgba(var(--green-rgb), 0) 24%,
-    rgba(var(--green-rgb), 0) 36%,        /* en el tramo de arriba la foto se ve limpia, sin tinte */
-    rgba(var(--green-rgb), .6) 56%,
-    rgba(var(--green-rgb), .88) 78%,      /* abajo: se leen el título y los botones */
-    rgba(var(--green-rgb), .92) 100%
-  );
-}
-
-/* ---------- Flechas ‹ › (siempre visibles) ---------- */
-.hs-arrows {
-  position: relative;
-  z-index: 2;
-  flex: 1;                    /* ocupa el espacio libre entre la tarjeta y el texto */
-  display: flex;
-  align-items: center;        /* las centra en ese espacio: nunca tapan el texto */
-  justify-content: space-between;
-  padding: var(--arrows-top) 12px 8px;
-  pointer-events: none;       /* lo que no es botón deja pasar el toque a la foto */
-}
-
-.hero-arrow {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  padding: 0 0 3px;
-  border: 0;
-  border-radius: 50%;
-  background: rgba(var(--paper-rgb), .92);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
-  color: var(--green);
-  font-size: 2rem;
-  line-height: 1;
-  cursor: pointer;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, .25);
-  pointer-events: auto;
-  transition: background .2s ease, transform .2s ease;
-}
-
-.hero-arrow:hover {
-  background: var(--cream);
-  transform: scale(1.08);
-}
-
-/* ---------- Título y botones ---------- */
-.hs-content {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  padding: 0 20px 92px;       /* el espacio de abajo deja libre el botón flotante de WhatsApp */
-  pointer-events: none;
-}
-
-.hs-content a {
-  pointer-events: auto;
-}
-
-.hs-copy {
-  max-width: 560px;
-}
-
-.hero-slider .eyebrow {
-  color: var(--clay-soft);
-  text-shadow: 0 1px 8px rgba(0, 0, 0, .55);
-}
-
-.hero-slider h1 {
-  margin: 6px 0 18px;
-  font-weight: 800;
-  font-size: clamp(2.2rem, 5.2vw + .5rem, 4rem);
-  line-height: 1.02;
-  letter-spacing: -.03em;
-  text-shadow: 0 2px 16px rgba(0, 0, 0, .3);
-}
-
-.hero-slider .lead {
-  margin-bottom: 24px;
-  color: var(--cream);
-  font-weight: 400;
-  opacity: .95;
-}
-
-.hero-slider .btn {
-  background: var(--cream);
-  color: var(--green);
-  border-color: var(--cream);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, .12);
-}
-
-.hero-slider .btn.ghost {
-  background: rgba(255, 255, 255, .15);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
-  color: var(--cream);
-  border-color: rgba(255, 255, 255, .5);
-}
-
-/* ---------- Tarjeta "Ver fotos del evento" ---------- */
+/* ---------- Tarjeta "Ver fotos del evento" ----------
+   En el celular va abajo a la derecha de la foto, para no tapar lo importante de la imagen. */
 .hs-card {
   position: absolute;
   z-index: 3;
-  top: var(--card-top);
+  bottom: 44px;              /* 28 px de la hoja de texto que se superpone + 16 de aire */
   right: 12px;
   max-width: calc(100% - 24px);
   display: flex;
   align-items: center;
   gap: 12px;
   padding: 8px 12px 8px 8px;
+  border: 1px solid var(--line);
   border-radius: 18px;
-  background: rgba(var(--paper-rgb), .92);
+  background: rgba(var(--paper-rgb), .94);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
   color: var(--green);
   text-decoration: none;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, .12);
+  box-shadow: 0 8px 24px rgba(var(--green-rgb), .14);
   transition: transform .25s ease;
 }
 
@@ -226,6 +121,72 @@
   color: #fff;
 }
 
+/* ---------- Flechas ‹ › (siempre visibles) ---------- */
+.hs-arrows {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;        /* centradas entre la tarjeta y la hoja de texto: nunca tapan nada */
+  justify-content: space-between;
+  padding: 72px 12px 150px;   /* arriba deja libre el menú; abajo, la tarjeta y la hoja de texto */
+  pointer-events: none;       /* lo que no es botón deja pasar el toque a la foto */
+}
+
+.hero-arrow {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0 0 3px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(var(--paper-rgb), .94);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: var(--green);
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(var(--green-rgb), .22);
+  pointer-events: auto;
+  transition: background .2s ease, transform .2s ease;
+}
+
+.hero-arrow:hover {
+  background: var(--paper);
+  transform: scale(1.08);
+}
+
+/* ---------- Hoja de texto ---------- */
+.hs-content {
+  position: relative;
+  z-index: 3;
+  margin-top: -28px;           /* se superpone un poco sobre la foto, como una carpeta */
+  padding: 30px 22px 30px;
+  border: 1px solid var(--line);
+  border-bottom: 0;
+  border-radius: 28px 28px 0 0;
+  background: var(--paper);
+  box-shadow: 0 -14px 34px rgba(var(--green-rgb), .10);
+}
+
+.hs-copy {
+  max-width: 560px;
+}
+
+.hero-slider h1 {
+  margin: 6px 0 16px;
+  font-weight: 800;
+  font-size: clamp(2.1rem, 5.2vw + .5rem, 4rem);
+  line-height: 1.04;
+  letter-spacing: -.03em;
+}
+
+.hero-slider .lead {
+  margin-bottom: 22px;
+}
+
 /* =====================================================================
    CELULAR CHICO (hasta 600 px)
    ===================================================================== */
@@ -255,15 +216,15 @@
    ESCRITORIO (desde 861 px)
    Las fotos son verticales, así que ocupar todo el ancho las recortaría y
    agrandaría demasiado. Por eso se divide en dos:
-     izquierda → texto sobre fondo verde
-     derecha   → la foto (--photo-w), casi sin recortar
+     izquierda → texto sobre marfil
+     derecha   → la foto, como una tarjeta de esquinas redondeadas
    ===================================================================== */
 @media (min-width: 861px) {
   .hero-slider {
-    --card-top: 92px;
-    --photo-w: 56%;           /* ancho de la foto; el resto es del texto */
+    --card-top: 76px;         /* distancia de la tarjeta al borde de arriba de la foto */
 
-    justify-content: flex-end;
+    flex-direction: row;
+    padding: 14px;
     min-height: 560px;
 
     /* Proporción 16:9, pero nunca más alto que la ventana (así el texto no queda cortado) */
@@ -271,25 +232,18 @@
     height: clamp(560px, 56.25vw, 100svh);
   }
 
-  .hs-stage {
-    left: auto;
-    width: var(--photo-w);
+  .hs-media {
+    border-radius: 28px;
   }
 
-  /* Verde sólido detrás del texto que se funde suavemente con la foto */
-  .hs-shade {
-    background: linear-gradient(
-      90deg,
-      var(--green) calc(100% - var(--photo-w)),
-      rgba(var(--green-rgb), 0) calc(100% - var(--photo-w) + 16%)
-    );
-  }
-
-  /* Las flechas van sobre la foto, centradas a lo alto */
   .hs-arrows {
-    position: absolute;
-    inset: 0;
-    padding: 0 24px 0 calc(100% - var(--photo-w) + 24px);
+    padding: 0 16px;
+  }
+
+  /* En la computadora la tarjeta vuelve arriba a la derecha */
+  .hs-card {
+    top: var(--card-top);
+    bottom: auto;
   }
 
   .hero-arrow {
@@ -297,16 +251,27 @@
     height: 48px;
   }
 
+  /* La hoja de texto pasa a la izquierda y deja de verse como una hoja */
   .hs-content {
-    padding: 0 64px 56px;
+    order: -1;
+    display: flex;
+    flex: 0 0 44%;
+    flex-direction: column;
+    justify-content: flex-end;
+    margin: 0;
+    padding: 0 48px 48px 56px;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
   }
 
   .hs-copy {
-    max-width: min(540px, calc(44vw - 64px));   /* el texto no invade la foto */
+    max-width: min(540px, calc(44vw - 104px));   /* el texto no invade la foto */
   }
 
   .hs-card {
-    right: 22px;
+    right: 18px;
     gap: 14px;
     padding: 10px 14px 10px 10px;
     border-radius: 20px;

@@ -14,6 +14,7 @@ public/                      → el sitio completo
 │  ├─ services.css           → sección de servicios
 │  ├─ gallery.css            → galería de trabajos y fotos en pantalla completa
 │  ├─ sections.css           → cómo trabajamos, preguntas frecuentes, contacto
+│  ├─ folders.css            → efecto de carpetas apiladas al hacer scroll
 │  ├─ footer.css             → pie de página y botón de WhatsApp
 │  ├─ admin.css              → panel /admin
 │  └─ pages.css              → páginas 404 y privacidad
@@ -21,12 +22,19 @@ public/                      → el sitio completo
 │  ├─ config.js              → teléfono, Instagram, categorías, fotos del banner, preguntas frecuentes
 │  ├─ data/works.js          → trabajos fijos de la galería (acá se agregan fotos nuevas)
 │  ├─ components/            → un archivo por sección (Header, Hero, Gallery, Footer...)
+│  ├─ folders.js             → efecto de carpetas al hacer scroll (se apilan y aparecen los contenidos)
 │  ├─ main.js                → arma la página de inicio
 │  └─ page.js, admin.js, api.js, utils.js
 └─ assets/                   → imágenes (hero/, icons/, works/ y works/thumbs/)
 api/works.js                 → API del panel
 vercel.json                  → cabeceras de seguridad
 ```
+
+## Efecto de carpetas (scroll)
+Cada sección tiene la clase `folder`. Al bajar, cada hoja se desliza por encima de la anterior, que se achica y se oscurece apenas (`js/folders.js` + `css/folders.css`). Para que una sección nueva participe, solo hay que ponerle la clase `folder`. Si la persona tiene activado "reducir movimiento" en su celular, el efecto se apaga solo y las hojas quedan quietas.
+
+## Colores
+Todos los colores están en `public/css/base.css` (todo el sitio usa el mismo marfil `#FEFAEF`). Cambiando ahí un valor, cambia en todo el sitio.
 
 ## Cómo agregar fotos a la galería
 1. Copiá las fotos a `public/assets/works/` (JPG de 1050 x 1400 px aprox., livianas: 150–350 KB).

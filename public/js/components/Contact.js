@@ -2,7 +2,7 @@ import { SITE } from '../config.js';
 import { waLink } from '../utils.js';
 
 export const Contact = () => `
-<section class="section contact" id="contacto">
+<section class="section contact folder" id="contacto">
   <div class="container">
     <p class="eyebrow">Contacto</p>
     <h2>Contanos tu idea y la hacemos realidad</h2>

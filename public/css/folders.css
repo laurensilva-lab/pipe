@@ -1,0 +1,86 @@
+/* =====================================================================
+   CARPETAS
+   Cada sección es una "carpeta": una hoja de marfil con borde fino y las
+   esquinas de arriba redondeadas. Al bajar, cada hoja se desliza POR ENCIMA
+   de la anterior, que se achica y se oscurece apenas, como si quedara atrás.
+
+   Todo el movimiento lo maneja js/folders.js, que pone estas variables en
+   cada carpeta:
+     --stick   dónde se "pega" la carpeta al scrollear (se calcula según su alto)
+     --origin  desde qué punto se achica
+     --p       cuánto la tapó la carpeta siguiente (0 = nada, 1 = por completo)
+
+   Si la persona tiene activado "reducir movimiento", js/folders.js no agrega
+   la clase .has-stack y las hojas quedan quietas, una debajo de otra.
+   ===================================================================== */
+
+.stack {
+  --folder-radius: clamp(20px, 3vw, 32px);   /* redondeo de las esquinas de arriba */
+  --folder-gap: clamp(8px, 1.6vw, 22px);     /* margen a los costados */
+}
+
+/* <main> y el contenedor de la galería no deben formar una caja propia:
+   así todas las carpetas son "hermanas" y se pueden apilar entre sí */
+.stack > main,
+#gallery-root {
+  display: contents;
+}
+
+/* ---------- Aspecto de cada carpeta ---------- */
+.folder {
+  position: relative;
+}
+
+/* El banner es la primera hoja y va de borde a borde; las demás tienen borde y esquinas */
+.folder:not(.hero-slider) {
+  margin-inline: var(--folder-gap);
+  border: 1px solid var(--line);
+  border-bottom: 0;
+  border-radius: var(--folder-radius) var(--folder-radius) 0 0;
+  background: var(--paper);
+  box-shadow: 0 -16px 40px rgba(var(--green-rgb), .08);
+}
+
+/* ---------- Apilado (solo si js/folders.js lo activó) ---------- */
+.has-stack .folder {
+  position: sticky;
+  top: var(--stick, 0px);
+  transform-origin: var(--origin, 50% 0);
+  transform: scale(calc(1 - var(--p, 0) * .06));    /* al quedar tapada, se achica un 6 % */
+  will-change: transform;
+}
+
+/* El banner, al quedar tapado, se redondea como las demás hojas */
+.has-stack .hero-slider {
+  overflow: hidden;
+  border-radius: calc(var(--p, 0) * var(--folder-radius));
+}
+
+/* Velo: la hoja que queda atrás se oscurece apenas, con un marrón cálido (nada de tintes verdes) */
+.has-stack .folder::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  border-radius: inherit;
+  background: rgb(92, 70, 40);
+  opacity: calc(var(--p, 0) * .09);
+  pointer-events: none;
+}
+
+/* ---------- Contenidos que aparecen al llegar ---------- */
+/* js/folders.js les pone .reveal al cargar y .is-in cuando entran en pantalla.
+   --i es el orden (0, 1, 2...) para que aparezcan uno detrás de otro. */
+.has-stack .reveal {
+  opacity: 0;
+  translate: 0 30px;
+  transition:
+    opacity .8s ease,
+    translate .9s cubic-bezier(.2, .7, .2, 1);
+  transition-delay: calc(var(--i, 0) * 90ms);
+}
+
+.has-stack .reveal.is-in {
+  opacity: 1;
+  translate: 0 0;
+}

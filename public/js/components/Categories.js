@@ -2,7 +2,7 @@ import { CATEGORIES } from '../config.js';
 import { esc } from '../utils.js';
 
 export const Categories = () => `
-<section class="section cats" id="servicios">
+<section class="section cats folder" id="servicios">
   <div class="container">
     <p class="eyebrow">Qué hacemos</p>
     <h2>Un servicio para cada celebración</h2>

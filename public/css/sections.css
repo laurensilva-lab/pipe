@@ -18,8 +18,7 @@
   padding: 28px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: var(--card);
-  box-shadow: var(--shadow-soft);
+  background: var(--paper);
 }
 
 .step-n {
@@ -45,10 +44,6 @@
 }
 
 /* ---------- Preguntas frecuentes ---------- */
-.faq {
-  background: var(--sage);
-}
-
 .faq-list {
   display: flex;
   flex-direction: column;
@@ -61,7 +56,7 @@
   padding: 4px 22px;
   border: 1px solid var(--line);
   border-radius: 16px;
-  background: var(--card);
+  background: var(--paper);
   transition: box-shadow .25s ease;
 }
 
@@ -100,24 +95,27 @@
   opacity: .85;
 }
 
-/* ---------- Contacto: banda verde con un brillo terracota muy suave ---------- */
+/* ---------- Contacto ---------- */
 .contact {
-  background:
-    radial-gradient(60% 90% at 50% 0%, rgba(var(--accent-rgb), .22), transparent 70%),
-    var(--green);
-  color: var(--paper);
   text-align: center;
-}
-
-.contact .eyebrow {
-  color: var(--clay-soft);
 }
 
 .contact .lead {
   margin: 14px auto 28px;
-  opacity: .88;
 }
 
 .contact .hero-actions {
   justify-content: center;
+}
+
+/* Los botones "light" y "ghost-light" están pensados para fondo oscuro: acá el fondo es claro */
+.contact .btn.light {
+  background: var(--green);
+  color: var(--paper);
+  border-color: var(--green);
+}
+
+.contact .btn.ghost-light {
+  color: var(--green);
+  border-color: var(--green);
 }

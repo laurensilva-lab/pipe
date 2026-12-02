@@ -1,6 +1,6 @@
 // Banner principal: fotos que cambian solas, con flechas, deslizado con el dedo
 // y una tarjeta que lleva a las fotos de ese evento en la galería.
-// Los estilos están en css/hero.css. Las fotos se editan en config.js (HERO_IMAGES).
+// Los estilos están en css/hero.css (la clase "folder" es del efecto de carpetas, ver js/folders.js). Las fotos se editan en config.js (HERO_IMAGES).
 
 import { HERO_IMAGES } from '../config.js';
 import { esc, waLink } from '../utils.js';
@@ -21,23 +21,24 @@ export const Hero = () => {
     </div>`).join('');
 
   return `
-<section class="hero-slider" id="inicio" aria-roledescription="carrusel" aria-label="Eventos destacados">
-  <div class="hs-stage" data-stage>${slides}
+<section class="hero-slider folder" id="inicio" aria-roledescription="carrusel" aria-label="Eventos destacados">
+  <div class="hs-media">
+    <div class="hs-stage" data-stage>${slides}
+    </div>
+
+    <a class="hs-card" href="#trabajos" data-goto="${esc(first.work)}" aria-label="Ver las fotos de ${esc(first.caption)} en la galería">
+      <img src="${esc(first.thumb)}" alt="" width="48" height="60" data-card-img>
+      <span><strong data-card-title>${esc(first.caption)}</strong><small>Ver fotos del evento</small></span>
+      <b>${ARROW_ICON}</b>
+    </a>
+
+    <div class="hs-arrows">
+      <button class="hero-arrow prev" type="button" data-hero-prev aria-label="Foto anterior">‹</button>
+      <button class="hero-arrow next" type="button" data-hero-next aria-label="Foto siguiente">›</button>
+    </div>
   </div>
-  <div class="hs-shade"></div>
 
-  <a class="hs-card" href="#trabajos" data-goto="${esc(first.work)}" aria-label="Ver las fotos de ${esc(first.caption)} en la galería">
-    <img src="${esc(first.thumb)}" alt="" width="48" height="60" data-card-img>
-    <span><strong data-card-title>${esc(first.caption)}</strong><small>Ver fotos del evento</small></span>
-    <b>${ARROW_ICON}</b>
-  </a>
-
-  <div class="hs-arrows">
-    <button class="hero-arrow prev" type="button" data-hero-prev aria-label="Foto anterior">‹</button>
-    <button class="hero-arrow next" type="button" data-hero-next aria-label="Foto siguiente">›</button>
-  </div>
-
-  <div class="container hs-content">
+  <div class="hs-content">
     <div class="hs-copy">
       <p class="eyebrow">Cada detalle cuenta</p>
       <h1>Decoración con cariño para tus celebraciones</h1>

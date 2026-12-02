@@ -2,7 +2,7 @@ import { PROCESS } from '../config.js';
 import { esc } from '../utils.js';
 
 export const Process = () => `
-<section class="section" id="proceso">
+<section class="section folder" id="proceso">
   <div class="container">
     <p class="eyebrow">Cómo trabajamos</p>
     <h2>Simple, cercano y sin vueltas</h2>

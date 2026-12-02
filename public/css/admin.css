@@ -38,7 +38,7 @@
   gap: 14px;
   padding: 24px;
   border-radius: var(--radius);
-  background: var(--card);
+  background: var(--paper);
   box-shadow: var(--shadow);
 }
 
@@ -87,7 +87,7 @@
   gap: 14px;
   padding: 10px 14px;
   border-radius: 14px;
-  background: var(--card);
+  background: var(--paper);
 }
 
 .admin-item img {

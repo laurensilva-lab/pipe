@@ -10,6 +10,7 @@
      services.css  sección "Un servicio para cada celebración"
      gallery.css   galería de trabajos y pantalla completa de fotos
      sections.css  "Cómo trabajamos", preguntas frecuentes y contacto
+     folders.css   efecto de carpetas apiladas al hacer scroll
      footer.css    pie de página y botón flotante de WhatsApp
      admin.css     panel /admin
      pages.css     páginas 404 y privacidad
@@ -21,5 +22,6 @@
 @import url('gallery.css');
 @import url('sections.css');
 @import url('footer.css');
+@import url('folders.css');
 @import url('admin.css');
 @import url('pages.css');

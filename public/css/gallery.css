@@ -9,11 +9,6 @@
    Así la galería ocupa siempre el mismo alto, sin importar cuántos trabajos haya.
    ===================================================================== */
 
-/* Fondo de la sección: salvia suave */
-.gallery {
-  background: var(--sage);
-}
-
 /* ---------- Filtros por categoría ("Todos", "Bodas", ...) ---------- */
 .pills {
   display: flex;
@@ -55,7 +50,7 @@
   aspect-ratio: 4 / 5;
   border-radius: var(--radius);
   overflow: hidden;
-  background: var(--sage-deep);
+  background: var(--paper-2);
   box-shadow: var(--shadow);
 }
 
@@ -244,7 +239,7 @@
   border: 0;
   border-radius: 12px;
   overflow: hidden;
-  background: var(--sage-deep);
+  background: var(--paper-2);
   cursor: pointer;
   scroll-snap-align: center;
   filter: grayscale(1);
