@@ -4,11 +4,18 @@
    esquinas de arriba redondeadas. Al bajar, cada hoja se desliza POR ENCIMA
    de la anterior, que se achica y se oscurece apenas, como si quedara atrás.
 
+   Los bordes son suaves, sin líneas ni cortes secos:
+     - el borde de arriba de cada hoja tiene un difuminado en marfil, así lo que
+       pasa por debajo se funde en lugar de cortarse de golpe
+     - la hoja que queda atrás se va desvaneciendo hacia el marfil, así no se
+       ve su contenido asomándose por los costados
+
    Todo el movimiento lo maneja js/folders.js, que pone estas variables en
    cada carpeta:
      --stick   dónde se "pega" la carpeta al scrollear (se calcula según su alto)
      --origin  desde qué punto se achica
      --p       cuánto la tapó la carpeta siguiente (0 = nada, 1 = por completo)
+     --fog     cuánto se ve el difuminado del borde de arriba (0 a 1)
 
    Si la persona tiene activado "reducir movimiento", js/folders.js no agrega
    la clase .has-stack y las hojas quedan quietas, una debajo de otra.
@@ -16,7 +23,7 @@
 
 .stack {
   --folder-radius: clamp(20px, 3vw, 32px);   /* redondeo de las esquinas de arriba */
-  --folder-gap: clamp(8px, 1.6vw, 22px);     /* margen a los costados */
+  --edge-fog: 72px;                          /* alto del difuminado del borde de arriba */
 }
 
 /* <main> y el contenedor de la galería no deben formar una caja propia:
@@ -31,14 +38,12 @@
   position: relative;
 }
 
-/* El banner es la primera hoja y va de borde a borde; las demás tienen borde y esquinas */
+/* El banner es la primera hoja; las demás van de borde a borde, sin línea de borde y con una
+   sombra muy difusa (así no hay ningún corte duro) */
 .folder:not(.hero-slider) {
-  margin-inline: var(--folder-gap);
-  border: 1px solid var(--line);
-  border-bottom: 0;
   border-radius: var(--folder-radius) var(--folder-radius) 0 0;
   background: var(--paper);
-  box-shadow: 0 -16px 40px rgba(var(--green-rgb), .08);
+  box-shadow: 0 -22px 60px rgba(92, 70, 40, .08);
 }
 
 /* ---------- Apilado (solo si js/folders.js lo activó) ---------- */
@@ -46,25 +51,29 @@
   position: sticky;
   top: var(--stick, 0px);
   transform-origin: var(--origin, 50% 0);
-  transform: scale(calc(1 - var(--p, 0) * .06));    /* al quedar tapada, se achica un 6 % */
-  will-change: transform;
+  transform: scale(calc(1 - var(--p, 0) * .04));      /* al quedar tapada, se achica un 4 % ... */
+  opacity: calc(1 - var(--p, 0) * var(--p, 0));       /* ... y se desvanece hacia el marfil */
+  will-change: transform, opacity;
 }
 
-/* El banner, al quedar tapado, se redondea como las demás hojas */
-.has-stack .hero-slider {
-  overflow: hidden;
-  border-radius: calc(var(--p, 0) * var(--folder-radius));
-}
-
-/* Velo: la hoja que queda atrás se oscurece apenas, con un marrón cálido (nada de tintes verdes) */
-.has-stack .folder::after {
+/* Difuminado del borde de arriba: una franja que va de transparente a marfil.
+   Cubre lo que pasa por debajo y también las puntas de las esquinas redondeadas,
+   así el borde se funde en vez de verse como una línea. */
+.has-stack .folder:not(.hero-slider)::before {
   content: '';
   position: absolute;
-  inset: 0;
-  z-index: 10;
-  border-radius: inherit;
-  background: rgb(92, 70, 40);
-  opacity: calc(var(--p, 0) * .09);
+  left: 0;
+  right: 0;
+  bottom: calc(100% - var(--folder-radius));
+  height: calc(var(--edge-fog) + var(--folder-radius));
+  background: linear-gradient(
+    to bottom,
+    rgba(var(--paper-rgb), 0) 0%,
+    rgba(var(--paper-rgb), .55) 38%,
+    rgba(var(--paper-rgb), .92) calc(100% - var(--folder-radius) - 6px),
+    var(--paper) calc(100% - var(--folder-radius) + 4px)
+  );
+  opacity: var(--fog, 0);
   pointer-events: none;
 }
 

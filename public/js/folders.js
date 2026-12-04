@@ -3,7 +3,7 @@
 // Cada sección con la clase "folder" se pega arriba al llegar y la siguiente se desliza
 // por encima. Este archivo hace tres cosas:
 //   1. Calcula dónde se pega cada carpeta (las altas se pegan por abajo, para poder leerlas enteras).
-//   2. Mide cuánto la tapó la siguiente (--p, de 0 a 1) y se lo avisa al CSS, que la achica y la oscurece.
+//   2. Mide cuánto la tapó la siguiente (--p, de 0 a 1) y se lo avisa al CSS, que la achica y la desvanece.
 //   3. Hace aparecer los títulos, tarjetas, etc. de a uno, cuando entran en pantalla.
 
 // Qué elementos aparecen "de a uno" al entrar en pantalla
@@ -61,21 +61,28 @@ export function bindFolders() {
     // Primero se lee todo y después se escribe todo (así el navegador no recalcula de más)
     const tops = folders.map((folder) => folder.getBoundingClientRect().top);
 
-    folders.forEach((folder, i) => {
+    const coveredBy = folders.map((folder, i) => {
       const next = folders[i + 1];
-      let covered = 0;
+      if (!next) return 0;
+      // La carpeta se pega cuando entra en pantalla "span" píxeles de su siguiente;
+      // desde ahí hasta que la siguiente llega arriba, va de 0 a 1.
+      const span = Math.min(folder.offsetHeight, viewportH);
+      return Math.min(1, Math.max(0, (span - tops[i + 1]) / span));
+    });
 
-      if (next) {
-        // La carpeta se pega cuando entra en pantalla "span" píxeles de su siguiente;
-        // desde ahí hasta que la siguiente llega arriba, va de 0 a 1.
-        const span = Math.min(folder.offsetHeight, viewportH);
-        covered = Math.min(1, Math.max(0, (span - tops[i + 1]) / span));
-      }
-
-      const value = covered.toFixed(3);
+    folders.forEach((folder, i) => {
+      const value = coveredBy[i].toFixed(3);
       if (folder.dataset.p !== value) {
         folder.dataset.p = value;
         folder.style.setProperty('--p', value);
+      }
+
+      // El difuminado del borde de arriba aparece apenas la carpeta anterior empieza a quedar tapada
+      // (así no se ve nunca en reposo, cuando una sección termina y empieza la otra)
+      const fog = i === 0 ? 0 : Math.min(1, coveredBy[i - 1] * 5).toFixed(3);
+      if (folder.dataset.fog !== String(fog)) {
+        folder.dataset.fog = fog;
+        folder.style.setProperty('--fog', fog);
       }
     });
   }
