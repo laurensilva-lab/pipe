@@ -38,6 +38,11 @@ export function bindFolders() {
     viewportH = innerHeight;
     folders = [...document.querySelectorAll('.folder')];
 
+    // El contacto se estira para que, junto con el pie, llene la pantalla (ver css/sections.css).
+    // Esto va primero, porque cambia el alto del contacto y las medidas de abajo dependen de él.
+    const footer = document.querySelector('.footer');
+    if (footer) document.documentElement.style.setProperty('--footer-h', `${footer.offsetHeight}px`);
+
     for (const folder of folders) {
       const height = folder.offsetHeight;
       const isTall = height > viewportH;
@@ -78,8 +83,11 @@ export function bindFolders() {
       }
 
       // El difuminado del borde de arriba aparece apenas la carpeta anterior empieza a quedar tapada
-      // (así no se ve nunca en reposo, cuando una sección termina y empieza la otra)
-      const fog = i === 0 ? 0 : Math.min(1, coveredBy[i - 1] * 5).toFixed(3);
+      // (así no se ve nunca en reposo, cuando una sección termina y empieza la otra).
+      // El pie de página (última carpeta) no lo lleva: queda sobre el contacto y taparía sus botones.
+      const isFirst = i === 0;
+      const isLast = i === folders.length - 1;
+      const fog = isFirst || isLast ? '0.000' : Math.min(1, coveredBy[i - 1] * 5).toFixed(3);
       if (folder.dataset.fog !== String(fog)) {
         folder.dataset.fog = fog;
         folder.style.setProperty('--fog', fog);

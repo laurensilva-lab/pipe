@@ -95,8 +95,17 @@
   opacity: .85;
 }
 
-/* ---------- Contacto ---------- */
+/* ---------- Contacto ----------
+   Junto con el pie de página ocupa SIEMPRE la pantalla entera: así, al llegar al final,
+   no se asoma la sección de preguntas por arriba. El alto del pie (--footer-h) lo mide
+   js/folders.js; el contenido queda centrado en el espacio que sobra. */
 .contact {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100vh - var(--footer-h, 190px));
+  min-height: calc(100svh - var(--footer-h, 190px));
   text-align: center;
 }
 
