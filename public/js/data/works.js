@@ -77,7 +77,7 @@ export const STATIC_WORKS = [
   {
     id: 's-boda',
     category: 'bodas',
-    title: 'Boda junto al lago',
+    title: 'Bodas',
     thumb: '/assets/works/thumbs/boda.webp',
     images: [
       '/assets/works/boda-1.jpg',
