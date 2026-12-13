@@ -10,10 +10,11 @@ import { Contact } from './components/Contact.js';
 import { Footer, bindFooter } from './components/Footer.js';
 import { openLightbox } from './components/Lightbox.js';
 import { bindFolders, refreshFolders } from './folders.js';
+import { bindSparkles } from './sparkles.js';
 
 const state = { works: [], filter: 'todos' };
 const $ = (s) => document.querySelector(s);
-const renderGallery = () => { const root = $('#gallery-root'); root.innerHTML = Gallery(state); bindShowcase(root, visibleWorks(state)); refreshFolders(); };
+const renderGallery = () => { const root = $('#gallery-root'); root.innerHTML = Gallery(state); bindShowcase(root, visibleWorks(state)); refreshFolders(); bindSparkles(); };
 
 // .stack agrupa todas las hojas (carpetas) para que se puedan apilar al hacer scroll (ver folders.js)
 $('#app').innerHTML = `${Header()}<div class="stack"><main id="contenido">${Hero()}${Categories()}<div id="gallery-root"></div>${Process()}${Faq()}${Contact()}</main>${Footer()}</div>`;

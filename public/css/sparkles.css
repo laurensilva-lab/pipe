@@ -1,0 +1,58 @@
+/* =====================================================================
+   DESTELLOS
+   Pequeñas estrellas y puntitos muy suaves que titilan en el fondo, para
+   que el marfil no se vea plano. js/sparkles.js crea una capa (.sparkles)
+   dentro de cada sección y cada destello (.sparkle) con estas variables:
+     --x / --y   posición (en %)         --s   tamaño
+     --c         color                   --o   cuánto se ve en su punto más alto
+     --d         duración del titileo    --delay   en qué momento del ciclo arranca
+   La capa va DETRÁS del contenido (z-index negativo) y no recibe toques.
+   ===================================================================== */
+
+.sparkles {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+/* Estrella de 4 puntas: se usa assets/sparkle.svg como molde y se pinta con --c */
+.sparkle {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--s);
+  height: var(--s);
+  background: var(--c);
+  opacity: var(--o);
+  -webkit-mask: url('/assets/sparkle.svg') center / contain no-repeat;
+  mask: url('/assets/sparkle.svg') center / contain no-repeat;
+  animation: twinkle var(--d) ease-in-out var(--delay) infinite;
+}
+
+/* Sección fuera de pantalla: los destellos se detienen */
+.sparkles.is-paused .sparkle {
+  animation-play-state: paused;
+}
+
+/* Puntito con un brillo alrededor */
+.sparkle.dot {
+  border-radius: 50%;
+  -webkit-mask: none;
+  mask: none;
+  box-shadow: 0 0 7px 1px var(--c);
+}
+
+/* Aparece, brilla un instante y se apaga; la estrella además gira un poquito */
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 0;
+    transform: scale(.35) rotate(0deg);
+  }
+  50% {
+    opacity: var(--o);
+    transform: scale(1) rotate(25deg);
+  }
+}

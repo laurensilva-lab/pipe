@@ -36,6 +36,7 @@
 /* ---------- Aspecto de cada carpeta ---------- */
 .folder {
   position: relative;
+  isolation: isolate;     /* crea su propio plano: así los destellos van detrás del contenido pero delante del fondo */
 }
 
 /* El banner es la primera hoja; las demás van de borde a borde, sin línea de borde y con una

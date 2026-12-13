@@ -12,6 +12,7 @@
      sections.css  "Cómo trabajamos", preguntas frecuentes y contacto
      folders.css   efecto de carpetas apiladas al hacer scroll
      footer.css    pie de página y botón flotante de WhatsApp
+     sparkles.css  destellos delicados en el fondo
      admin.css     panel /admin
      pages.css     páginas 404 y privacidad
    ===================================================================== */
@@ -23,5 +24,6 @@
 @import url('sections.css');
 @import url('footer.css');
 @import url('folders.css');
+@import url('sparkles.css');
 @import url('admin.css');
 @import url('pages.css');

@@ -16,6 +16,7 @@ public/                      → el sitio completo
 │  ├─ sections.css           → cómo trabajamos, preguntas frecuentes, contacto
 │  ├─ folders.css            → efecto de carpetas apiladas al hacer scroll
 │  ├─ footer.css             → pie de página y botón de WhatsApp
+│  ├─ sparkles.css           → destellos delicados del fondo
 │  ├─ admin.css              → panel /admin
 │  └─ pages.css              → páginas 404 y privacidad
 ├─ js/
@@ -23,6 +24,7 @@ public/                      → el sitio completo
 │  ├─ data/works.js          → trabajos fijos de la galería (acá se agregan fotos nuevas)
 │  ├─ components/            → un archivo por sección (Header, Hero, Gallery, Footer...)
 │  ├─ folders.js             → efecto de carpetas al hacer scroll (se apilan y aparecen los contenidos)
+│  ├─ sparkles.js            → crea los destellos del fondo
 │  ├─ main.js                → arma la página de inicio
 │  └─ page.js, admin.js, api.js, utils.js
 └─ assets/                   → imágenes (hero/, icons/, works/ y works/thumbs/)
@@ -32,6 +34,9 @@ vercel.json                  → cabeceras de seguridad
 
 ## Efecto de carpetas (scroll)
 Cada sección tiene la clase `folder`. Al bajar, cada hoja se desliza por encima de la anterior, que se achica y se oscurece apenas (`js/folders.js` + `css/folders.css`). Para que una sección nueva participe, solo hay que ponerle la clase `folder`. Si la persona tiene activado "reducir movimiento" en su celular, el efecto se apaga solo y las hojas quedan quietas.
+
+## Destellos del fondo
+Pequeñas estrellas y puntitos que titilan detrás del contenido (`js/sparkles.js` + `css/sparkles.css`; el molde de la estrella es `assets/sparkle.svg`). Para ajustarlos, al principio de `js/sparkles.js`: `CELL_SMALL` / `CELL_WIDE` (más chico = más destellos), `CHANCE` y `COLORS`. Se pausan solos en las secciones que no están a la vista, y quedan quietos si la persona activó "reducir movimiento". Como el sitio no permite imágenes incrustadas en el código (ver `vercel.json`), el molde tiene que ser un archivo de `assets/`.
 
 ## Colores
 Todos los colores están en `public/css/base.css` (todo el sitio usa el mismo marfil `#FEFAEF`). Cambiando ahí un valor, cambia en todo el sitio.
