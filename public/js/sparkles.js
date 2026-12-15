@@ -126,12 +126,17 @@ function layout(host, seed) {
   layer.setAttribute('aria-hidden', 'true');
 
   // 1) Dibujos sueltos, primero los grandes para que tengan lugar
+  // En celular el pastel de cumple va siempre; los demás dibujos se reparten el resto
   const nDoodles = clamp(Math.round(area / 170000), 1, 6);
-  const doodles = shuffled(DOODLES).slice(0, nDoodles).sort((a, b) => b.w - a.w);
+  const cake = DOODLES.find((d) => d.src.includes('cake'));
+  const forced = small ? [cake] : [];
+  const others = shuffled(DOODLES.filter((d) => !forced.includes(d)));
+  const rest = others.slice(0, Math.max(0, nDoodles - forced.length)).sort((a, b) => b.w - a.w);
+  const doodles = [...forced, ...rest];          // el pastel se coloca primero, así tiene lugar
   for (const d of doodles) {
     const w = d.w * k * random(0.9, 1.1);
     const h = w * d.ratio;
-    const spot = place(w, h, 160);
+    const spot = place(w, h, small ? 400 : 160);
     if (!spot) continue;
     const img = document.createElement('img');
     img.className = 'doodle';
@@ -145,7 +150,9 @@ function layout(host, seed) {
   }
 
   // 2) Estrellas, destellos y puntitos
-  const nStars = clamp(Math.round(area / (small ? 30000 : 50000)), 4, 18);
+  const nStars = small
+    ? clamp(Math.round(area / 18000), 6, 24)     // en celular, más estrellas (la pantalla es chica)
+    : clamp(Math.round(area / 50000), 4, 18);
   for (let i = 0; i < nStars; i++) {
     const roll = rnd();
     const isDot = roll < 0.12;
