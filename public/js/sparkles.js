@@ -10,10 +10,7 @@ const CELL_WIDE = 150;            // y en pantallas anchas, para que no sean dem
 const CHANCE = 0.7;               // probabilidad de que un casillero tenga destello
 const DOT_SHARE = 0.35;           // qué parte de los destellos son puntitos en vez de estrellas
 const COLORS = [
-  '#CFA24E',   // dorado
-  '#E0B070',   // champagne
-  '#DB9877',   // rosado terracota
-  '#94B58C',   // verde salvia
+  '#000000',   // negro, igual que la línea de las ilustraciones
 ];
 
 const random = (min, max) => min + Math.random() * (max - min);

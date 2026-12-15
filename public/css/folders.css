@@ -44,7 +44,8 @@
 .folder:not(.hero-slider) {
   border-radius: var(--folder-radius) var(--folder-radius) 0 0;
   background: var(--paper);
-  box-shadow: 0 -22px 60px rgba(92, 70, 40, .08);
+  border-top: 1px solid var(--green);     /* línea fina negra en el borde de arriba de cada hoja */
+  box-shadow: none;
 }
 
 /* ---------- Apilado (solo si js/folders.js lo activó) ---------- */

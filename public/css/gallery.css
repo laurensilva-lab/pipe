@@ -51,7 +51,8 @@
   border-radius: var(--radius);
   overflow: hidden;
   background: var(--paper-2);
-  box-shadow: var(--shadow);
+  /* marco de doble línea negra */
+  box-shadow: 0 0 0 6px var(--paper), 0 0 0 7px var(--green), 0 0 0 8px var(--paper), 0 0 0 9px var(--green);
 }
 
 /* Fila de fotos que se desliza de lado (cada foto ocupa todo el ancho) */
@@ -130,7 +131,7 @@
   color: var(--green);
   font: 400 1.9rem/1 var(--font);
   cursor: pointer;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, .3);
+  box-shadow: 0 0 0 1px var(--green);
   transition: opacity .2s, transform .2s;
 }
 

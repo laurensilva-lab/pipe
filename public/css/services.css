@@ -44,12 +44,13 @@
   border-radius: 110px;
   overflow: hidden;
   /* aro fino separado de la foto + sombra suave */
-  box-shadow: 0 0 0 6px var(--paper), 0 0 0 7px rgba(var(--green-rgb), .14), 0 14px 30px rgba(var(--green-rgb), .10);
+  /* marco de doble línea negra, separado por una franja de marfil */
+  box-shadow: 0 0 0 6px var(--paper), 0 0 0 7px var(--green), 0 0 0 8px var(--paper), 0 0 0 9px var(--green);
   transition: box-shadow .35s ease;
 }
 
 .cat-card:hover .ico {
-  box-shadow: 0 0 0 6px var(--paper), 0 0 0 7px rgba(var(--clay-rgb), .55), 0 18px 36px rgba(var(--green-rgb), .16);
+  box-shadow: 0 0 0 6px var(--paper), 0 0 0 7px var(--green), 0 0 0 8px var(--paper), 0 0 0 9px var(--green), 0 0 0 10px var(--paper), 0 0 0 11px var(--green);
 }
 
 .cat-card .ico img {

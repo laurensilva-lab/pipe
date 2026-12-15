@@ -29,6 +29,7 @@
 .footer-logo {
   width: auto;
   height: 34px;
+  filter: brightness(0);   /* logo en negro puro */
 }
 
 .footer-links {
@@ -149,8 +150,8 @@
   width: 56px;
   height: 56px;
   border-radius: 50%;
-  background: #25D366;
-  color: #fff;
+  background: var(--green);
+  color: var(--paper);
   box-shadow: var(--shadow);
   transition: .2s;
 }

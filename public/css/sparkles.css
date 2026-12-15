@@ -42,7 +42,7 @@
   border-radius: 50%;
   -webkit-mask: none;
   mask: none;
-  box-shadow: 0 0 7px 1px var(--c);
+  box-shadow: none;
 }
 
 /* Aparece, brilla un instante y se apaga; la estrella además gira un poquito */

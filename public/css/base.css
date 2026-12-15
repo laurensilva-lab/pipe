@@ -9,8 +9,9 @@
    usan estas variables. Si querés cambiar el look, cambialos acá.
 
    Todo el sitio vive sobre el mismo marfil (el de la imagen de referencia).
-   Las secciones se distinguen por un borde fino y una sombra suave (ver folders.css),
-   no por cambiar de color de fondo.
+   Las secciones se distinguen por una línea fina negra (ver folders.css),
+   no por cambiar de color de fondo. Estilo dibujo a línea: negro sobre marfil,
+   sin sombras difusas.
 */
 :root {
   /* Marfil */
@@ -18,23 +19,24 @@
   --paper-rgb: 254, 250, 239;
   --paper-2: #F4EEDC;          /* un tono más oscuro del mismo marfil: fondos de carga y al pasar el mouse */
 
-  /* Verde de la marca: se usa como "tinta" (textos, botones, bordes) */
-  --green: #0D2820;
-  --green-2: #17402F;          /* un poco más claro, al pasar el mouse */
-  --green-rgb: 13, 40, 32;     /* el mismo verde, para usarlo con transparencia */
-  --line: rgba(var(--green-rgb), .14);   /* bordes finos */
+  /* Negro de la marca: se usa como "tinta" (textos, botones, bordes, líneas).
+     (El nombre --green se mantiene por compatibilidad con el resto de los archivos.) */
+  --green: #000000;
+  --green-2: #262626;          /* un poco más claro, al pasar el mouse */
+  --green-rgb: 0, 0, 0;        /* el mismo negro, para usarlo con transparencia */
+  --line: var(--green);        /* bordes finos: línea negra sólida */
 
-  /* Terracota: solo detalles */
-  --accent: #C9774E;           /* íconos y botones chicos */
-  --clay: #AE5C37;             /* títulos cursivos (se lee bien sobre el marfil) */
-  --clay-rgb: 174, 92, 55;
+  /* Acento: también negro, como el resto de la identidad a línea */
+  --accent: #000000;           /* íconos y botones chicos */
+  --clay: #000000;             /* títulos cursivos */
+  --clay-rgb: 0, 0, 0;
 
   --cream: var(--paper);       /* nombre anterior del marfil, por compatibilidad */
 
   /* Formas y sombras */
   --radius: 20px;
-  --shadow: 0 14px 34px rgba(var(--green-rgb), .13);
-  --shadow-soft: 0 6px 20px rgba(var(--green-rgb), .07);
+  --shadow: 0 0 0 1px var(--green);     /* "sombra" de línea: un contorno negro fino */
+  --shadow-soft: none;
 
   --font: 'Poppins', system-ui, sans-serif;
   --script: 'Sacramento', cursive;   /* letra cursiva de los títulos chicos */
