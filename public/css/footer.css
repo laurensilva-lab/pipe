@@ -29,7 +29,6 @@
 .footer-logo {
   width: auto;
   height: 34px;
-  filter: brightness(0);   /* logo en negro puro */
 }
 
 .footer-links {

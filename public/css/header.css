@@ -34,16 +34,27 @@
   max-width: 160px;
   padding: 5px 12px;
   object-fit: contain;
-  border: 1px solid var(--green);
+  border: 1px solid rgba(var(--green-rgb), .08);
   border-radius: 14px;
   background: var(--paper);
-  box-shadow: none;
-  filter: brightness(0);       /* el logo queda en negro puro */
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .15);
   transition: transform .2s ease;
 }
 
 .header .logo:hover img {
   transform: scale(1.03);
+}
+
+/* Al bajar la página el logo se va, para no tapar los textos del carrusel y las secciones.
+   Vuelve al subir arriba de todo (js/components/Header.js). */
+.header .logo {
+  transition: opacity .3s ease, transform .3s ease;
+}
+
+.header.is-scrolled .logo {
+  opacity: 0;
+  transform: translateY(-12px);
+  pointer-events: none;
 }
 
 /* ---------- Enlaces del menú ---------- */

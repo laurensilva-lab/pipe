@@ -3,7 +3,7 @@
    Pequeñas estrellas y puntitos muy suaves que titilan en el fondo, para
    que el marfil no se vea plano. js/sparkles.js crea una capa (.sparkles)
    dentro de cada sección y cada destello (.sparkle) con estas variables:
-     --x / --y   posición (en %)         --s   tamaño
+     --x / --y   posición (en px)          --s   tamaño
      --c         color                   --o   cuánto se ve en su punto más alto
      --d         duración del titileo    --delay   en qué momento del ciclo arranca
    La capa va DETRÁS del contenido (z-index negativo) y no recibe toques.
@@ -18,7 +18,7 @@
   pointer-events: none;
 }
 
-/* Estrella de 4 puntas: se usa assets/sparkle.svg como molde y se pinta con --c */
+/* Estrella de 4 puntas: se usa assets/deco/star.png como molde y se pinta con --c */
 .sparkle {
   position: absolute;
   left: var(--x);
@@ -27,8 +27,8 @@
   height: var(--s);
   background: var(--c);
   opacity: var(--o);
-  -webkit-mask: url('/assets/sparkle.svg') center / contain no-repeat;
-  mask: url('/assets/sparkle.svg') center / contain no-repeat;
+  -webkit-mask: url('/assets/deco/star.png') center / contain no-repeat;
+  mask: url('/assets/deco/star.png') center / contain no-repeat;
   animation: twinkle var(--d) ease-in-out var(--delay) infinite;
 }
 
@@ -37,12 +37,28 @@
   animation-play-state: paused;
 }
 
-/* Puntito con un brillo alrededor */
+/* Destello de 4 puntas a mano alzada (el de la pareja de la referencia) */
+.sparkle.four {
+  -webkit-mask: url('/assets/deco/sparkle4.png') center / contain no-repeat;
+  mask: url('/assets/deco/sparkle4.png') center / contain no-repeat;
+}
+
+/* Puntito sólido */
 .sparkle.dot {
   border-radius: 50%;
   -webkit-mask: none;
   mask: none;
-  box-shadow: none;
+}
+
+/* Dibujos sueltos (sombrero, cámara, torta...): los coloca js/sparkles.js.
+   El ancho lo pone el script; el alto sigue la proporción del archivo. */
+.doodle {
+  position: absolute;
+  height: auto;
+  opacity: .85;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
 }
 
 /* Aparece, brilla un instante y se apaga; la estrella además gira un poquito */

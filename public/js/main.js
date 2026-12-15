@@ -1,5 +1,5 @@
 import { loadWorks } from './api.js';
-import { Header, bindMenu } from './components/Header.js';
+import { Header, bindMenu, bindHeaderScroll } from './components/Header.js';
 import { Hero, bindHero } from './components/Hero.js';
 import { Categories } from './components/Categories.js';
 import { Gallery, visibleWorks } from './components/Gallery.js';
@@ -20,6 +20,7 @@ const renderGallery = () => { const root = $('#gallery-root'); root.innerHTML = 
 $('#app').innerHTML = `${Header()}<div class="stack"><main id="contenido">${Hero()}${Categories()}<div id="gallery-root"></div>${Process()}${Faq()}${Contact()}</main>${Footer()}</div>`;
 renderGallery();
 bindMenu();
+bindHeaderScroll();
 bindFooter();
 bindFolders();
 

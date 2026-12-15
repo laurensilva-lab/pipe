@@ -12,13 +12,14 @@
 
 .cat-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
   justify-content: center;
   gap: 36px 28px;
   margin-top: 48px;
 }
 
 .cat-card {
+  min-width: 0;                        /* la columna puede achicarse en celular sin desbordar */
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -41,16 +42,16 @@
   max-width: 220px;
   aspect-ratio: 1 / 1;
   margin: 0 auto 20px;
-  border-radius: 110px;
+  border-radius: 50%;
   overflow: hidden;
   /* aro fino separado de la foto + sombra suave */
   /* marco de doble línea negra, separado por una franja de marfil */
-  box-shadow: 0 0 0 6px var(--paper), 0 0 0 7px var(--green), 0 0 0 8px var(--paper), 0 0 0 9px var(--green);
+  box-shadow: 0 0 0 6px var(--paper), 0 0 0 7px var(--green);   /* una sola línea negra */
   transition: box-shadow .35s ease;
 }
 
 .cat-card:hover .ico {
-  box-shadow: 0 0 0 6px var(--paper), 0 0 0 7px var(--green), 0 0 0 8px var(--paper), 0 0 0 9px var(--green), 0 0 0 10px var(--paper), 0 0 0 11px var(--green);
+  box-shadow: 0 0 0 6px var(--paper), 0 0 0 7px var(--green);
 }
 
 .cat-card .ico img {
@@ -86,8 +87,8 @@
   }
 
   .cat-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 28px 14px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 34px 26px;   /* aire suficiente para que los aros no se toquen */
     margin-top: 32px;
   }
 

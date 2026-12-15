@@ -17,6 +17,14 @@ export const Header = () => `
   </div>
 </header>`;
 
+// El logo se esconde al bajar la página y vuelve al subir arriba de todo.
+export function bindHeaderScroll() {
+  const header = document.querySelector('#header');
+  const update = () => header.classList.toggle('is-scrolled', window.scrollY > 80);
+  window.addEventListener('scroll', update, { passive: true });
+  update();
+}
+
 // Menú del celular: el botón ☰ lo abre y lo cierra.
 // Además se cierra solo al tocar un enlace, al tocar afuera o con la tecla Escape.
 export function bindMenu() {

@@ -52,7 +52,7 @@
   overflow: hidden;
   background: var(--paper-2);
   /* marco de doble línea negra */
-  box-shadow: 0 0 0 6px var(--paper), 0 0 0 7px var(--green), 0 0 0 8px var(--paper), 0 0 0 9px var(--green);
+  box-shadow: 0 0 0 6px var(--paper), 0 0 0 7px var(--green);
 }
 
 /* Fila de fotos que se desliza de lado (cada foto ocupa todo el ancho) */

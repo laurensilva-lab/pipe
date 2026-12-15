@@ -36,7 +36,7 @@ vercel.json                  → cabeceras de seguridad
 Cada sección tiene la clase `folder`. Al bajar, cada hoja se desliza por encima de la anterior, que se achica y se oscurece apenas (`js/folders.js` + `css/folders.css`). Para que una sección nueva participe, solo hay que ponerle la clase `folder`. Si la persona tiene activado "reducir movimiento" en su celular, el efecto se apaga solo y las hojas quedan quietas.
 
 ## Destellos del fondo
-Pequeñas estrellas y puntitos que titilan detrás del contenido (`js/sparkles.js` + `css/sparkles.css`; el molde de la estrella es `assets/sparkle.svg`). Para ajustarlos, al principio de `js/sparkles.js`: `CELL_SMALL` / `CELL_WIDE` (más chico = más destellos), `CHANCE` y `COLORS`. Se pausan solos en las secciones que no están a la vista, y quedan quietos si la persona activó "reducir movimiento". Como el sitio no permite imágenes incrustadas en el código (ver `vercel.json`), el molde tiene que ser un archivo de `assets/`.
+Pequeñas estrellas y puntitos que titilan detrás del contenido (`js/sparkles.js` + `css/sparkles.css`; las estrellas están en `assets/deco/`. Los dibujos sueltos del fondo se colocan solos sin tapar textos: la lista está en `DOODLES` de `js/sparkles.js`). Para ajustarlos, al principio de `js/sparkles.js`: `CELL_SMALL` / `CELL_WIDE` (más chico = más destellos), `CHANCE` y `COLORS`. Se pausan solos en las secciones que no están a la vista, y quedan quietos si la persona activó "reducir movimiento". Como el sitio no permite imágenes incrustadas en el código (ver `vercel.json`), el molde tiene que ser un archivo de `assets/`.
 
 ## Colores
 Todos los colores están en `public/css/base.css` (todo el sitio usa el mismo marfil `#FEFAEF`). Cambiando ahí un valor, cambia en todo el sitio.
