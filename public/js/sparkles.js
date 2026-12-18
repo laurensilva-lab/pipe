@@ -151,14 +151,14 @@ function layout(host, seed) {
 
   // 2) Estrellas, destellos y puntitos
   const nStars = small
-    ? clamp(Math.round(area / 18000), 6, 24)     // en celular, más estrellas (la pantalla es chica)
+    ? clamp(Math.round(area / 9000), 10, 40)     // en celular, bastantes más estrellas para que no quede vacío
     : clamp(Math.round(area / 50000), 4, 18);
   for (let i = 0; i < nStars; i++) {
     const roll = rnd();
     const isDot = roll < 0.12;
     const isFour = !isDot && roll < 0.42;
     const size = isDot ? random(3, 5) : random(14, 22) * k;
-    const spot = place(size, size, 60);
+    const spot = place(size, size, small ? 120 : 60);
     if (!spot) continue;
     const el = document.createElement('i');
     el.className = isDot ? 'sparkle dot' : isFour ? 'sparkle four' : 'sparkle';

@@ -72,3 +72,14 @@
     transform: scale(1) rotate(25deg);
   }
 }
+
+/* En celular: brillo suave alrededor de cada estrella (en escritorio queda sin brillo) */
+@media (max-width: 600px) {
+  .sparkle:not(.dot) {
+    filter: drop-shadow(0 0 3px color-mix(in srgb, var(--c) 45%, transparent))
+            drop-shadow(0 0 7px color-mix(in srgb, var(--c) 25%, transparent));
+  }
+  .sparkle.dot {
+    box-shadow: 0 0 6px 2px color-mix(in srgb, var(--c) 45%, transparent);
+  }
+}
