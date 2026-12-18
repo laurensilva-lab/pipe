@@ -130,7 +130,9 @@ function layout(host, seed) {
   const nDoodles = clamp(Math.round(area / 170000), 1, 6);
   const cake = DOODLES.find((d) => d.src.includes('cake'));
   const forced = small ? [cake] : [];
-  const others = shuffled(DOODLES.filter((d) => !forced.includes(d)));
+  // En escritorio no va el dibujo de la pareja (sigue en celular)
+  const pool = small ? DOODLES : DOODLES.filter((d) => !d.src.includes('couple'));
+  const others = shuffled(pool.filter((d) => !forced.includes(d)));
   const rest = others.slice(0, Math.max(0, nDoodles - forced.length)).sort((a, b) => b.w - a.w);
   const doodles = [...forced, ...rest];          // el pastel se coloca primero, así tiene lugar
   for (const d of doodles) {
@@ -152,13 +154,13 @@ function layout(host, seed) {
   // 2) Estrellas, destellos y puntitos
   const nStars = small
     ? clamp(Math.round(area / 9000), 10, 40)     // en celular, bastantes más estrellas para que no quede vacío
-    : clamp(Math.round(area / 50000), 4, 18);
+    : clamp(Math.round(area / 32000), 6, 30);     // en escritorio, más estrellas en el centro
   for (let i = 0; i < nStars; i++) {
     const roll = rnd();
     const isDot = roll < 0.12;
     const isFour = !isDot && roll < 0.42;
     const size = isDot ? random(3, 5) : random(14, 22) * k;
-    const spot = place(size, size, small ? 120 : 60);
+    const spot = place(size, size, 120);
     if (!spot) continue;
     const el = document.createElement('i');
     el.className = isDot ? 'sparkle dot' : isFour ? 'sparkle four' : 'sparkle';
