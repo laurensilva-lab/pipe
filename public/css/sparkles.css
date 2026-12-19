@@ -43,13 +43,6 @@
   mask: url('/assets/deco/sparkle4.png') center / contain no-repeat;
 }
 
-/* Puntito sólido */
-.sparkle.dot {
-  border-radius: 50%;
-  -webkit-mask: none;
-  mask: none;
-}
-
 /* Dibujos sueltos (sombrero, cámara, torta...): los coloca js/sparkles.js.
    El ancho lo pone el script; el alto sigue la proporción del archivo. */
 .doodle {
@@ -78,8 +71,5 @@
   .sparkle:not(.dot) {
     filter: drop-shadow(0 0 3px color-mix(in srgb, var(--c) 45%, transparent))
             drop-shadow(0 0 7px color-mix(in srgb, var(--c) 25%, transparent));
-  }
-  .sparkle.dot {
-    box-shadow: 0 0 6px 2px color-mix(in srgb, var(--c) 45%, transparent);
   }
 }

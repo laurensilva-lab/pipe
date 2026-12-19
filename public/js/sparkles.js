@@ -1,23 +1,23 @@
-// Decoración de fondo: estrellas a mano alzada, destellos, puntitos y dibujos sueltos
-// (sombrero, cámara, birrete, torta, bola de disco, notas). Los estilos están en css/sparkles.css.
+// Decoración de fondo: estrellas a mano alzada, destellos y dibujos sueltos (sombrero, cámara,
+// birrete, torta, bola de disco, bailarines, HAPPY BIRTHDAY y la pareja). Estilos en css/sparkles.css.
 //
-// Cada elemento se prueba en un lugar al azar de la sección y solo se acepta si no toca texto,
-// fotos, botones ni otro dibujo. Así nunca tapa letras. Como se mide la pantalla real, se adapta
-// a celular y escritorio, y se vuelve a acomodar al cambiar el ancho de la ventana.
+// Cada elemento se prueba en un lugar de la sección y solo se acepta si no toca texto, fotos,
+// botones ni otro dibujo. Como se mide la pantalla real, se adapta a celular y escritorio, y se
+// vuelve a acomodar cuando cambia el tamaño de la sección.
 
 const HOSTS = '.folder:not(.hero-slider), .hs-content';
 
 // Dibujos sueltos: archivo, ancho base en escritorio (px) y proporción alto / ancho del archivo
 const DOODLES = [
-  { src: '/assets/deco/hat.png',    w: 58,  ratio: 1.82 },
-  { src: '/assets/deco/camera.png', w: 92,  ratio: 0.75 },
-  { src: '/assets/deco/cap.png',    w: 76,  ratio: 0.90 },
-  { src: '/assets/deco/cake.png',   w: 70,  ratio: 1.02 },
-  { src: '/assets/deco/disco.png',  w: 44,  ratio: 1.39 },
-  { src: '/assets/deco/couple.png', w: 130, ratio: 1.37 },
-  { src: '/assets/deco/notes.png',  w: 30,  ratio: 0.95 },
-  { src: '/assets/deco/burst.png',  w: 34,  ratio: 1.08 },
+  { src: '/assets/deco/hat.png',      w: 58,  ratio: 1.82 },
+  { src: '/assets/deco/camera.png',   w: 92,  ratio: 0.75 },
+  { src: '/assets/deco/cap.png',      w: 76,  ratio: 0.90 },
+  { src: '/assets/deco/disco.png',    w: 44,  ratio: 1.39 },
+  { src: '/assets/deco/dancers.png',  w: 120, ratio: 0.362 },
+  { src: '/assets/deco/birthday.png', w: 86,  ratio: 0.519 },
 ];
+const CAKE = { src: '/assets/deco/cake.png', w: 70, ratio: 1.02 };     // en celular siempre aparece
+const COUPLE = { src: '/assets/deco/couple.png', w: 130, ratio: 1.37 }; // solo una vez, en la galería
 
 const COLORS = [
   '#000000',   // negro, igual que la línea de las ilustraciones
@@ -34,8 +34,9 @@ const REPLACED = new Set(['IMG', 'SVG', 'BUTTON', 'INPUT', 'TEXTAREA', 'SELECT',
 const GAP_X = 14;
 const GAP_Y = 34;
 const EDGE = 8;          // distancia mínima al borde de la sección
-const FOG_EDGE = 88;   // franja de arriba y abajo de cada carpeta donde se pisa con la vecina (--edge-fog: 72 px)
+const FOG_EDGE = 88;     // franja de arriba y abajo de cada carpeta donde se pisa con la vecina (--edge-fog: 72 px)
 const SPACING = 6;       // distancia mínima entre dibujos
+const SIDE_STARS = 28;   // estrellas a los costados del carrusel de la galería (escritorio)
 
 const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
 
@@ -66,8 +67,10 @@ function isObstacle(el) {
   return [...el.childNodes].some((n) => n.nodeType === Node.TEXT_NODE && n.textContent.trim() !== '');
 }
 
-function layout(host, seed) {
+// state: lo que ya se usó en esta pasada (para que los dibujos no se repitan y la pareja salga una sola vez)
+function layout(host, seed, state) {
   host.querySelector(':scope > .sparkles')?.remove();
+
   const rnd = seeded(seed);
   const random = (min, max) => min + rnd() * (max - min);
   const pick = (list) => list[Math.floor(rnd() * list.length)];
@@ -81,6 +84,8 @@ function layout(host, seed) {
   const small = W < 600;
   const k = small ? 0.72 : 1;              // en celular todo se achica un poco
   const area = W * H;
+  const stage = host.querySelector('.stage');          // carrusel de la galería
+  const stageBox = stage ? stage.getBoundingClientRect() : null;
 
   // Lo que hay que esquivar, medido en coordenadas de la sección
   const obstacles = [];
@@ -108,9 +113,13 @@ function layout(host, seed) {
     }
     return true;
   };
-  const place = (w, h, tries) => {
+  // zone: franja horizontal donde puede caer (los costados del carrusel); sin zona, toda la sección
+  const place = (w, h, tries, zone) => {
+    const x0 = zone ? zone.x0 : 0;
+    const xMax = zone ? zone.x1 - w : W - w;
+    if (xMax < x0) return null;
     for (let i = 0; i < tries; i++) {
-      const x = random(0, Math.max(0, W - w));
+      const x = x0 + random(0, Math.max(0, xMax - x0));
       const y = random(0, Math.max(0, H - h));
       if (fits(x, y, w, h)) {
         const p = { x, y, w, h };
@@ -125,17 +134,18 @@ function layout(host, seed) {
   layer.className = 'sparkles';
   layer.setAttribute('aria-hidden', 'true');
 
-  // 1) Dibujos sueltos, primero los grandes para que tengan lugar
-  // En celular el pastel de cumple va siempre; los demás dibujos se reparten el resto
+  // 1) Dibujos sueltos. Primero los que van fijos (la pareja en la galería, el pastel en celular),
+  //    después los que menos se usaron en la página, para que no se repitan tanto.
+  // En celular el pastel va primero (es chico y tiene que entrar siempre); la pareja después.
+  const lead = [];
+  if (small) lead.push(CAKE);
+  if (stage && !state.couple) lead.push(COUPLE);
   const nDoodles = clamp(Math.round(area / 170000), 1, 6);
-  const cake = DOODLES.find((d) => d.src.includes('cake'));
-  const forced = small ? [cake] : [];
-  // En escritorio no va el dibujo de la pareja (sigue en celular)
-  const pool = small ? DOODLES : DOODLES.filter((d) => !d.src.includes('couple'));
-  const others = shuffled(pool.filter((d) => !forced.includes(d)));
-  const rest = others.slice(0, Math.max(0, nDoodles - forced.length)).sort((a, b) => b.w - a.w);
-  const doodles = [...forced, ...rest];          // el pastel se coloca primero, así tiene lugar
-  for (const d of doodles) {
+  const extra = shuffled(DOODLES.filter((d) => !lead.includes(d)))
+    .sort((a, b) => (state.usage[a.src] || 0) - (state.usage[b.src] || 0))
+    .slice(0, Math.max(0, nDoodles - lead.length))
+    .sort((a, b) => b.w - a.w);
+  for (const d of [...lead, ...extra]) {
     const w = d.w * k * random(0.9, 1.1);
     const h = w * d.ratio;
     const spot = place(w, h, small ? 400 : 160);
@@ -149,21 +159,18 @@ function layout(host, seed) {
     img.style.width = `${w.toFixed(1)}px`;
     img.style.transform = `rotate(${random(-9, 9).toFixed(1)}deg)`;
     layer.append(img);
+    state.usage[d.src] = (state.usage[d.src] || 0) + 1;
+    if (d.src === COUPLE.src) state.couple = true;
   }
 
-  // 2) Estrellas, destellos y puntitos
-  const nStars = small
-    ? clamp(Math.round(area / 9000), 10, 40)     // en celular, bastantes más estrellas para que no quede vacío
-    : clamp(Math.round(area / 32000), 6, 30);     // en escritorio, más estrellas en el centro
-  for (let i = 0; i < nStars; i++) {
-    const roll = rnd();
-    const isDot = roll < 0.12;
-    const isFour = !isDot && roll < 0.42;
-    const size = isDot ? random(3, 5) : random(14, 22) * k;
-    const spot = place(size, size, 120);
-    if (!spot) continue;
+  // 2) Estrellas y destellos (todos con brillo en celular, todos del mismo estilo)
+  const addStar = (zone) => {
+    const isFour = rnd() < 0.35;
+    const size = random(14, 22) * k;
+    const spot = place(size, size, 120, zone);
+    if (!spot) return false;
     const el = document.createElement('i');
-    el.className = isDot ? 'sparkle dot' : isFour ? 'sparkle four' : 'sparkle';
+    el.className = isFour ? 'sparkle four' : 'sparkle';
     el.style.setProperty('--x', `${spot.x.toFixed(1)}px`);
     el.style.setProperty('--y', `${spot.y.toFixed(1)}px`);
     el.style.setProperty('--s', `${size.toFixed(1)}px`);
@@ -172,6 +179,23 @@ function layout(host, seed) {
     el.style.setProperty('--d', `${random(3.5, 7).toFixed(1)}s`);
     el.style.setProperty('--delay', `-${random(0, 7).toFixed(1)}s`);   // negativo: ya arranca "a mitad" del ciclo
     layer.append(el);
+    return true;
+  };
+
+  const nStars = small
+    ? clamp(Math.round(area / 9000), 10, 40)     // en celular, bastantes más estrellas para que no quede vacío
+    : clamp(Math.round(area / 32000), 6, 30);
+  for (let i = 0; i < nStars; i++) addStar(null);
+
+  // Costados del carrusel de la galería (escritorio): las franjas libres a cada lado del carrusel
+  if (stage && !small) {
+    const sx0 = stageBox.left - box.left;
+    const sx1 = stageBox.right - box.left;
+    const zones = [{ x0: EDGE, x1: sx0 - 12 }, { x0: sx1 + 12, x1: W - EDGE }]
+      .filter((z) => z.x1 - z.x0 > 30);
+    for (let i = 0; i < SIDE_STARS && zones.length; i++) {
+      addStar(zones[Math.floor(rnd() * zones.length)]);
+    }
   }
 
   if (!layer.children.length) return;
@@ -191,8 +215,9 @@ function scheduleBind() {
 
 // Se puede llamar varias veces (la galería la llama al cambiar el filtro).
 export function bindSparkles() {
+  const state = { usage: {}, couple: false };
   document.querySelectorAll(HOSTS).forEach((host, i) => {
-    layout(host, 7919 * (i + 1));
+    layout(host, 7919 * (i + 1), state);
     sizeWatcher.observe(host);
   });
 }
