@@ -29,12 +29,13 @@ const OBSTACLE_CLASSES = ['ico', 'stage', 'dots', 'hs-card', 'step-n', 'pill', '
 const REPLACED = new Set(['IMG', 'SVG', 'BUTTON', 'INPUT', 'TEXTAREA', 'SELECT', 'VIDEO',
                           'CANVAS', 'SUMMARY', 'LABEL']);
 
-// Espacio que se deja alrededor del contenido. En vertical es más grande porque el texto
-// de cada sección sube 30 px al aparecer (ver folders.css, .reveal).
-const GAP_X = 14;
-const GAP_Y = 34;
+// Espacio que se deja alrededor del contenido. Los textos que todavía no aparecieron están
+// 30 px más abajo (ver pendingShift), así que se miden en su lugar final y el margen puede ser chico.
+const GAP_X = 10;
+const GAP_Y = 16;
 const EDGE = 8;          // distancia mínima al borde de la sección
-const FOG_EDGE = 88;     // franja de arriba y abajo de cada carpeta donde se pisa con la vecina (--edge-fog: 72 px)
+const FOG_EDGE = 88;     // escritorio: franja de arriba y abajo de cada carpeta donde se pisa con la vecina
+const FOG_EDGE_SMALL = 24; // celular: el difuminado solo ocupa el borde, así que alcanza con una franja chica
 const SPACING = 6;       // distancia mínima entre dibujos
 const SIDE_STARS = 28;   // estrellas a los costados del carrusel de la galería (escritorio)
 
@@ -60,10 +61,23 @@ const visibility = new IntersectionObserver((entries) => {
   }
 }, { rootMargin: '100px 0px' });
 
+// Lo que todavía no apareció (.reveal sin .is-in) está desplazado hacia abajo; se devuelve cuánto
+// para medirlo donde va a quedar. Si no está pendiente, devuelve 0.
+function pendingShift(el) {
+  const rev = el.closest('.reveal:not(.is-in)');
+  if (!rev) return 0;
+  const parts = getComputedStyle(rev).translate.split(' ');   // "0px 30px" -> ["0px", "30px"]
+  return parseFloat(parts[1] || parts[0]) || 0;
+}
+
+// Cajas enteras: imágenes, botones, tarjetas. Texto: solo sus líneas.
+function isBoxObstacle(el) {
+  return REPLACED.has(el.tagName) || OBSTACLE_CLASSES.some((c) => el.classList.contains(c));
+}
+
 function isObstacle(el) {
   if (el.closest('.sparkles')) return false;
-  if (REPLACED.has(el.tagName)) return true;
-  if (OBSTACLE_CLASSES.some((c) => el.classList.contains(c))) return true;
+  if (isBoxObstacle(el)) return true;
   return [...el.childNodes].some((n) => n.nodeType === Node.TEXT_NODE && n.textContent.trim() !== '');
 }
 
@@ -88,17 +102,30 @@ function layout(host, seed, state) {
   const stageBox = stage ? stage.getBoundingClientRect() : null;
 
   // Lo que hay que esquivar, medido en coordenadas de la sección
+  // Para textos se miden solo las líneas (no todo el bloque), así el espacio al lado de una línea corta sigue libre.
   const obstacles = [];
+  const addBox = (r, shift) => {
+    if (r.width === 0 || r.height === 0) return;
+    obstacles.push({ x: r.left - box.left, y: r.top - box.top - shift, w: r.width, h: r.height });
+  };
   for (const el of host.querySelectorAll('*')) {
     if (!isObstacle(el)) continue;
-    const r = el.getBoundingClientRect();
-    if (r.width === 0 || r.height === 0) continue;
-    obstacles.push({ x: r.left - box.left, y: r.top - box.top, w: r.width, h: r.height });
+    const shift = pendingShift(el);
+    if (isBoxObstacle(el)) {
+      addBox(el.getBoundingClientRect(), shift);
+      continue;
+    }
+    for (const n of el.childNodes) {
+      if (n.nodeType !== Node.TEXT_NODE || !n.textContent.trim()) continue;
+      const range = document.createRange();
+      range.selectNodeContents(n);
+      for (const r of range.getClientRects()) addBox(r, shift);
+    }
   }
 
   // Las carpetas se pisan entre sí con un difuminado en el borde (ver folders.css): en esa franja
   // se ve lo que queda debajo, así que ahí no se pone nada.
-  const edgeY = host.classList.contains('folder') ? FOG_EDGE : EDGE;
+  const edgeY = host.classList.contains('folder') ? (small ? FOG_EDGE_SMALL : FOG_EDGE) : EDGE;
 
   const placed = [];
   const fits = (x, y, w, h) => {
